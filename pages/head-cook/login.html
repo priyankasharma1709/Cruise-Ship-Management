@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Head Cook Login | Cruise Ship Management</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-visual">
+            <div class="auth-overlay"></div>
+            <div class="auth-content">
+                <h1>Kitchen Management</h1>
+                <p>View and manage catering orders. Coordinate with departments for timely delivery.</p>
+                <div class="auth-features">
+                    <div class="auth-feature">
+                        <span>🍳</span>
+                        <p>Order Management</p>
+                    </div>
+                    <div class="auth-feature">
+                        <span>🚚</span>
+                        <p>Dispatch Orders</p>
+                    </div>
+                    <div class="auth-feature">
+                        <span>📋</span>
+                        <p>Menu Planning</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="auth-form-container">
+            <div class="auth-header">
+                <a href="../../index.html" class="auth-back">← Back to Home</a>
+                <h2>Head Cook Login</h2>
+                <p>Kitchen staff access</p>
+            </div>
+            
+            <form id="cookLoginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="cook@cruise.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full btn-auth">
+                    <span>Sign In</span>
+                </button>
+            </form>
+            
+            <div class="demo-credentials">
+                <p><strong>⚠️ First Time User?</strong></p>
+                <p>Click "Sign Up" below to create your head cook account first.</p>
+                <p style="font-size: 0.85em; margin-top: 0.5rem;">Use authorization code: <strong>CRUISE2026HEADCOOK</strong></p>
+            </div>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="register.html" class="link-primary">Sign Up</a></p>
+            </div>
+
+            <div id="message" class="message" style="margin-top: 1rem; text-align: center;"></div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="../../js/firebase-config.js"></script>
+    <script>
+        // Show page after DOM loads
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => document.body.classList.add('loaded'), 50);
+        });
+        
+        // Head Cook login handler
+        document.getElementById('cookLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const messageDiv = document.getElementById('message');
+            
+            try {
+                messageDiv.textContent = 'Signing in...';
+                messageDiv.style.color = '#0066cc';
+                
+                // Sign in with Firebase
+                const userCredential = await firebase.auth().signInWithEmailAndPassword(email, password);
+                const user = userCredential.user;
+                
+                // Check user role
+                const userDoc = await firebase.firestore().collection('users').doc(user.uid).get();
+                
+                if (userDoc.exists && userDoc.data().role === 'head-cook') {
+                    messageDiv.textContent = 'Login successful! Redirecting...';
+                    messageDiv.style.color = 'green';
+                    
+                    // Redirect to head-cook dashboard
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+                } else {
+                    messageDiv.textContent = 'Access denied. Head Cook credentials required.';
+                    messageDiv.style.color = 'red';
+                    firebase.auth().signOut();
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                
+                if (error.code === 'auth/invalid-login-credentials' || error.code === 'auth/user-not-found') {
+                    messageDiv.innerHTML = 'Invalid credentials. <strong>Please register first</strong> or check your email/password.';
+                } else if (error.code === 'auth/wrong-password') {
+                    messageDiv.textContent = 'Incorrect password. Please try again.';
+                } else if (error.code === 'auth/invalid-email') {
+                    messageDiv.textContent = 'Invalid email format.';
+                } else {
+                    messageDiv.textContent = error.message;
+                }
+                messageDiv.style.color = 'red';
+            }
+        });
+    </script>
+</body>
+</html>

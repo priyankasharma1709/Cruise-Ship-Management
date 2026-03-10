@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Head Cook Dashboard | Cruise Ship Management</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <span class="logo-icon">👨‍🍳</span>
+                <span class="logo-text">Kitchen Portal</span>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-item active" data-section="overview">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Overview</span>
+            </a>
+            <a href="#pending" class="nav-item" data-section="pending">
+                <span class="nav-icon">⏳</span>
+                <span class="nav-text">Pending Orders</span>
+            </a>
+            <a href="#processing" class="nav-item" data-section="processing">
+                <span class="nav-icon">🔄</span>
+                <span class="nav-text">In Progress</span>
+            </a>
+            <a href="#completed" class="nav-item" data-section="completed">
+                <span class="nav-icon">✅</span>
+                <span class="nav-text">Completed</span>
+            </a>
+            <a href="#menu" class="nav-item" data-section="menu">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Menu Items</span>
+            </a>
+            <a href="#dispatch" class="nav-item" data-section="dispatch">
+                <span class="nav-icon">🚚</span>
+                <span class="nav-text">Dispatch</span>
+            </a>
+            <a href="#history" class="nav-item" data-section="history">
+                <span class="nav-icon">📜</span>
+                <span class="nav-text">Order History</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <button class="btn-logout" id="logoutBtn">
+                <span>🚪</span>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Top Bar -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <h1 id="pageTitle">Kitchen Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search orders..." id="searchInput">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="header-notifications">
+                    <button class="notification-btn">
+                        <span>🔔</span>
+                        <span class="notification-badge">6</span>
+                    </button>
+                </div>
+                <div class="header-profile">
+                    <div class="profile-avatar" id="profileAvatar">HC</div>
+                    <div class="profile-info">
+                        <div class="profile-name" id="profileName">Head Cook</div>
+                        <div class="profile-role">Kitchen Manager</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Overview Section -->
+            <section id="overview-section" class="content-section active">
+                <div class="welcome-card">
+                    <h2>Welcome, <span id="userName">Chef</span>! 👨‍🍳</h2>
+                    <p>Manage catering orders and coordinate kitchen operations</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="pendingOrders">0</div>
+                            <div class="stat-label">Pending Orders</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔄</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="processingOrders">0</div>
+                            <div class="stat-label">In Progress</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="completedToday">0</div>
+                            <div class="stat-label">Completed Today</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <div class="stat-value">₹0</div>
+                            <div class="stat-label">Today's Revenue</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="action-grid">
+                        <button class="action-card" data-section="pending">
+                            <span class="action-icon">⏳</span>
+                            <span class="action-text">View Pending</span>
+                        </button>
+                        <button class="action-card" data-section="processing">
+                            <span class="action-icon">🔄</span>
+                            <span class="action-text">In Progress</span>
+                        </button>
+                        <button class="action-card" data-section="dispatch">
+                            <span class="action-icon">🚚</span>
+                            <span class="action-text">Ready for Dispatch</span>
+                        </button>
+                        <button class="action-card" data-section="menu">
+                            <span class="action-icon">📋</span>
+                            <span class="action-text">View Menu</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Orders</h3>
+                    <div class="activity-list">
+                        <p>Loading recent orders...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pending Orders Section -->
+            <section id="pending-section" class="content-section">
+                <div class="section-header">
+                    <h2>⏳ Pending Orders</h2>
+                    <button class="btn btn-primary" id="refreshOrdersBtn">🔄 Refresh</button>
+                </div>
+
+                <div class="orders-grid">
+                    <p>Loading pending orders...</p>
+                </div>
+            </section>
+
+            <!-- Processing Orders Section -->
+            <section id="processing-section" class="content-section">
+                <div class="section-header">
+                    <h2>🔄 Orders In Progress</h2>
+                </div>
+
+                <div class="orders-grid">
+                    <p>Loading orders in progress...</p>
+                </div>
+            </section>
+
+            <!-- Completed Orders Section -->
+            <section id="completed-section" class="content-section">
+                <div class="section-header">
+                    <h2>✅ Completed Orders</h2>
+                    <select class="form-control" style="width: auto;">
+                        <option>Today</option>
+                        <option>Yesterday</option>
+                        <option>Last 7 Days</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Amount</th>
+                                <th>Completed At</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="completedOrdersTable">
+                            <tr><td colspan="6" style="text-align: center;">Loading orders...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Menu Items Section -->
+            <section id="menu-section" class="content-section">
+                <div class="section-header">
+                    <h2>📋 Menu Items</h2>
+                </div>
+
+                <div class="category-tabs">
+                    <button class="tab-btn active" data-category="all">All Items</button>
+                    <button class="tab-btn" data-category="meals">Main Meals</button>
+                    <button class="tab-btn" data-category="snacks">Snacks</button>
+                    <button class="tab-btn" data-category="beverages">Beverages</button>
+                </div>
+
+                <div class="items-grid" id="menuItems">
+                    <p>Loading menu items...</p>
+                </div>
+            </section>
+
+            <!-- Dispatch Section -->
+            <section id="dispatch-section" class="content-section">
+                <div class="section-header">
+                    <h2>🚚 Ready for Dispatch</h2>
+                </div>
+
+                <div class="dispatch-queue">
+                    <p>Loading dispatch queue...</p>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section id="history-section" class="content-section">
+                <h2>📜 Order History</h2>
+
+                <div class="filter-bar">
+                    <input type="date" class="form-control" id="historyDateFilter">
+                    <select class="form-control" id="historyStatusFilter">
+                        <option value="all">All Status</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Amount</th>
+                                <th>Date & Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTable">
+                            <tr><td colspan="6" style="text-align: center;">Loading order history...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="../../js/firebase-config.js"></script>
+    <script src="../../js/firebase-service.js"></script>
+    <script src="../../js/demo-data.js"></script>
+    
+    <!-- HEAD COOK DEMO DATA INITIALIZER -->
+    <script>
+        // Initialize demo food orders for head cook
+        (function() {
+            console.log('[Head Cook] Initializing demo orders...');
+            
+            if (!localStorage.getItem('cruise_food_orders_queue')) {
+                const orders = DemoDataService.getFoodOrders();
+                localStorage.setItem('cruise_food_orders_queue', JSON.stringify(orders));
+                console.log('✅ Food orders queue initialized with ' + orders.length + ' orders');
+            }
+            
+            // Load orders into UI
+            window.loadCookOrdersDemo = function() {
+                const orders = JSON.parse(localStorage.getItem('cruise_food_orders_queue') || '[]');
+                
+                // Update stats
+                const pending = orders.filter(o => o.status === 'pending').length;
+                const processing = orders.filter(o => o.status === 'preparing').length;
+                const completed = orders.filter(o => o.status === 'ready' || o.status === 'delivered').length;
+                
+                if (document.getElementById('pendingOrders')) {
+                    document.getElementById('pendingOrders').textContent = pending;
+                }
+                if (document.getElementById('processingOrders')) {
+                    document.getElementById('processingOrders').textContent = processing;
+                }
+                if (document.getElementById('completedToday')) {
+                    document.getElementById('completedToday').textContent = completed;
+                }
+                
+                // Load pending orders
+                const pendingContainer = document.querySelector('#pending-section .orders-grid');
+                if (pendingContainer) {
+                    const pendingOrders = orders.filter(o => o.status === 'pending');
+                    pendingContainer.innerHTML = '';
+                    
+                    if (pendingOrders.length === 0) {
+                        pendingContainer.innerHTML = '<p style="text-align: center; color: #999; padding: 40px;">No pending orders</p>';
+                    } else {
+                        pendingOrders.forEach(order => {
+                            const card = document.createElement('div');
+                            card.className = 'order-card';
+                            card.style.cssText = 'background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);';
+                            card.innerHTML = `
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                                    <div>
+                                        <h4 style="margin-bottom: 4px;">${order.id}</h4>
+                                        <p style="font-size: 0.85rem; color: #666;">Cabin ${order.cabinNumber} • ${order.customerName}</p>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <div style="font-size: 1.25rem; font-weight: 700; color: #667eea;">₹${order.totalAmount}</div>
+                                        <small style="color: #888;">${order.orderTime}</small>
+                                    </div>
+                                </div>
+                                <div style="margin: 12px 0; padding: 12px; background: #f9fafb; border-radius: 8px;">
+                                    <strong style="display: block; margin-bottom: 8px;">Items:</strong>
+                                    ${order.items.map(item => `
+                                        <div style="display: flex; justify-content: space-between; margin: 4px 0;">
+                                            <span>${item.name} x${item.quantity}</span>
+                                            <span>₹${item.price * item.quantity}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                ${order.specialInstructions ? `
+                                    <div style="padding: 8px; background: #fef3c7; border-radius: 6px; margin: 8px 0;">
+                                        <small><strong>Note:</strong> ${order.specialInstructions}</small>
+                                    </div>
+                                ` : ''}
+                                <button class="btn btn-primary" style="width: 100%; margin-top: 12px;" onclick="startPreparing('${order.id}')">
+                                    🔥 Start Preparing
+                                </button>
+                            `;
+                            pendingContainer.appendChild(card);
+                        });
+                    }
+                }
+                
+                // Load processing orders
+                const processingContainer = document.querySelector('#processing-section .orders-grid');
+                if (processingContainer) {
+                    const processingOrders = orders.filter(o => o.status === 'preparing');
+                    processingContainer.innerHTML = '';
+                    
+                    if (processingOrders.length === 0) {
+                        processingContainer.innerHTML = '<p style="text-align: center; color: #999; padding: 40px;">No orders in progress</p>';
+                    } else {
+                        processingOrders.forEach(order => {
+                            const card = document.createElement('div');
+                            card.className = 'order-card';
+                            card.style.cssText = 'background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-left: 4px solid #f59e0b;';
+                            card.innerHTML = `
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                                    <div>
+                                        <h4 style="margin-bottom: 4px;">${order.id}</h4>
+                                        <p style="font-size: 0.85rem; color: #666;">Cabin ${order.cabinNumber} • ${order.customerName}</p>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <span class="badge badge-warning">Preparing</span>
+                                        <div style="font-size: 0.85rem; margin-top: 4px; color: #888;">${order.orderTime}</div>
+                                    </div>
+                                </div>
+                                <div style="margin: 12px 0; padding: 12px; background: #f9fafb; border-radius: 8px;">
+                                    ${order.items.map(item => `
+                                        <div style="margin: 4px 0;">${item.name} x${item.quantity}</div>
+                                    `).join('')}
+                                </div>
+                                <button class="btn btn-primary" style="width: 100%; margin-top: 12px; background: #10b981;" onclick="markReady('${order.id}')">
+                                    ✅ Mark as Ready
+                                </button>
+                            `;
+                            processingContainer.appendChild(card);
+                        });
+                    }
+                }
+                
+                // Load completed orders table
+                const completedTable = document.getElementById('completedOrdersTable');
+                if (completedTable) {
+                    const completedOrders = orders.filter(o => o.status === 'ready' || o.status === 'delivered');
+                    completedTable.innerHTML = '';
+                    
+                    if (completedOrders.length === 0) {
+                        completedTable.innerHTML = '<tr><td colspan="6" style="text-align: center;">No completed orders today</td></tr>';
+                    } else {
+                        completedOrders.forEach(order => {
+                            const statusClass = order.status === 'delivered' ? 'badge-success' : 'badge-info';
+                            const row = document.createElement('tr');
+                            row.innerHTML = `
+                                <td>${order.id}</td>
+                                <td>${order.cabinNumber}</td>
+                                <td>${order.items.map(i => i.name).join(', ')}</td>
+                                <td>${order.orderTime}</td>
+                                <td><span class="badge ${statusClass}">${order.status}</span></td>
+                                <td>₹${order.totalAmount}</td>
+                            `;
+                            completedTable.appendChild(row);
+                        });
+                    }
+                }
+            };
+            
+            // Start preparing order
+            window.startPreparing = function(orderId) {
+                const orders = JSON.parse(localStorage.getItem('cruise_food_orders_queue') || '[]');
+                const order = orders.find(o => o.id === orderId);
+                if (order) {
+                    order.status = 'preparing';
+                    localStorage.setItem('cruise_food_orders_queue', JSON.stringify(orders));
+                    alert(`🔥 Started preparing order ${orderId}`);
+                    loadCookOrdersDemo();
+                }
+            };
+            
+            // Mark order as ready
+            window.markReady = function(orderId) {
+                const orders = JSON.parse(localStorage.getItem('cruise_food_orders_queue') || '[]');
+                const order = orders.find(o => o.id === orderId);
+                if (order) {
+                    order.status = 'ready';
+                    localStorage.setItem('cruise_food_orders_queue', JSON.stringify(orders));
+                    alert(`✅ Order ${orderId} is ready for dispatch!`);
+                    loadCookOrdersDemo();
+                }
+            };
+            
+            // Mark order as delivered
+            window.markDelivered = function(orderId) {
+                const orders = JSON.parse(localStorage.getItem('cruise_food_orders_queue') || '[]');
+                const order = orders.find(o => o.id === orderId);
+                if (order) {
+                    order.status = 'delivered';
+                    localStorage.setItem('cruise_food_orders_queue', JSON.stringify(orders));
+                    alert(`📦 Order ${orderId} delivered!`);
+                    loadCookOrdersDemo();
+                }
+            };
+            
+            console.log('[Head Cook] Demo functions ready!');
+        })();
+    </script>
+    
+    <script>
+        // Show page after DOM loads
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => document.body.classList.add('loaded'), 100);
+        });
+        
+        // Navigation
+        document.querySelectorAll('.nav-item, .action-card').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = this.dataset.section;
+                
+                // Update active nav item
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                document.querySelector(`.nav-item[data-section="${section}"]`)?.classList.add('active');
+                
+                // Show selected section
+                document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+                document.getElementById(`${section}-section`).classList.add('active');
+                
+                // Update page title
+                const titles = {
+                    overview: 'Kitchen Dashboard',
+                    pending: 'Pending Orders',
+                    processing: 'Orders In Progress',
+                    completed: 'Completed Orders',
+                    menu: 'Menu Items',
+                    dispatch: 'Ready for Dispatch',
+                    history: 'Order History'
+                };
+                document.getElementById('pageTitle').textContent = titles[section] || 'Kitchen Dashboard';
+            });
+        });
+
+        // Menu toggle
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            document.querySelector('.dashboard-sidebar').classList.toggle('collapsed');
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to logout?')) {
+                firebase.auth().signOut().then(() => {
+                    window.location.href = 'login.html';
+                });
+            }
+        });
+
+        // Check authentication and load data
+        firebase.auth().onAuthStateChanged((user) => {
+            if (!user) {
+                // For demo, skip auth check
+                console.log('[Head Cook] Running in demo mode (no Firebase auth)');
+                document.getElementById('profileName').textContent = 'Demo Chef';
+                document.getElementById('userName').textContent = 'Demo Chef';
+                
+                // Load demo data immediately
+                setTimeout(() => {
+                    if (typeof loadCookOrdersDemo === 'function') {
+                        loadCookOrdersDemo();
+                        console.log('✅ Cook demo orders loaded!');
+                    }
+                }, 300);
+            } else {
+                document.getElementById('profileName').textContent = user.displayName || 'Head Cook';
+                document.getElementById('userName').textContent = user.displayName || 'Chef';
+                
+                // Try demo data first, then Firebase
+                setTimeout(() => {
+                    if (typeof loadCookOrdersDemo === 'function') {
+                        loadCookOrdersDemo();
+                        console.log('✅ Cook demo orders loaded!');
+                    } else {
+                        loadKitchenOrders();
+                    }
+                }, 300);
+            }
+        });
+        
+        // Load real orders from Firebase
+        function loadKitchenOrders() {
+            const db = firebase.firestore();
+            
+            db.collection('orders')
+                .where('type', '==', 'catering')
+                .orderBy('createdAt', 'desc')
+                .get()
+                .then(snapshot => {
+                    const pendingContainer = document.querySelector('#pending-section .orders-grid');
+                    const processingContainer = document.querySelector('#processing-section .orders-grid');
+                    const completedContainer = document.querySelector('#completed-section .orders-grid');
+                    
+                    if (pendingContainer) pendingContainer.innerHTML = '';
+                    if (processingContainer) processingContainer.innerHTML = '';
+                    if (completedContainer) completedContainer.innerHTML = '';
+                    
+                    let pendingCount = 0, processingCount = 0, completedCount = 0;
+                    
+                    snapshot.forEach(doc => {
+                        const order = doc.data();
+                        const card = createOrderCard(doc.id, order);
+                        
+                        if (order.status === 'pending') {
+                            if (pendingContainer) pendingContainer.appendChild(card);
+                            pendingCount++;
+                        } else if (order.status === 'processing') {
+                            if (processingContainer) processingContainer.appendChild(card);
+                            processingCount++;
+                        } else if (order.status === 'completed' || order.status === 'delivered') {
+                            if (completedContainer) completedContainer.appendChild(card);
+                            completedCount++;
+                        }
+                    });
+                    
+                    // Update stats
+                    if (document.getElementById('pendingOrders')) document.getElementById('pendingOrders').textContent = pendingCount;
+                    if (document.getElementById('processingOrders')) document.getElementById('processingOrders').textContent = processingCount;
+                    if (document.getElementById('completedOrders')) document.getElementById('completedOrders').textContent = completedCount;
+                    
+                    if (pendingContainer && pendingCount === 0) {
+                        pendingContainer.innerHTML = '<p style="text-align: center;">No pending orders</p>';
+                    }
+                    if (processingContainer && processingCount === 0) {
+                        processingContainer.innerHTML = '<p style="text-align: center;">No orders in progress</p>';
+                    }
+                    if (completedContainer && completedCount === 0) {
+                        completedContainer.innerHTML = '<p style="text-align: center;">No completed orders</p>';
+                    }
+                });
+        }
+        
+        function createOrderCard(orderId, order) {
+            const card = document.createElement('div');
+            card.className = 'order-card';
+            
+            const orderDate = order.createdAt ? new Date(order.createdAt.toDate()).toLocaleString() : 'N/A';
+            const itemsList = order.items ? order.items.map(item => `${item.quantity}x ${item.name}`).join('<br>') : 'No items';
+            
+            let actionButton = '';
+            if (order.status === 'pending') {
+                actionButton = `<button class="btn btn-primary" onclick="updateOrderStatus('${orderId}', 'processing')">Accept Order</button>`;
+            } else if (order.status === 'processing') {
+                actionButton = `<button class="btn btn-primary" onclick="updateOrderStatus('${orderId}', 'completed')">Mark Complete</button>`;
+            }
+            
+            card.innerHTML = `
+                <div class="order-header">
+                    <div class="order-id">#${orderId.substr(0, 8).toUpperCase()}</div>
+                    <div class="order-time">${orderDate}</div>
+                </div>
+                <div class="order-customer">
+                    <p><strong>Customer:</strong> ${order.userEmail || 'N/A'}</p>
+                </div>
+                <div class="order-items">
+                    ${itemsList}
+                </div>
+                <div class="order-footer">
+                    <div class="order-total">₹${parseFloat(order.total || 0).toFixed(2)}</div>
+                    ${actionButton}
+                </div>
+            `;
+            
+            return card;
+        }
+        
+        function updateOrderStatus(orderId, newStatus) {
+            const db = firebase.firestore();
+            
+            db.collection('orders').doc(orderId).update({
+                status: newStatus,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            })
+            .then(() => {
+                alert('Order status updated!');
+                loadKitchenOrders();
+            })
+            .catch(error => {
+                console.error('Error updating order:', error);
+                alert('Error updating order status');
+            });
+        }
+    </script>
+</body>
+</html>

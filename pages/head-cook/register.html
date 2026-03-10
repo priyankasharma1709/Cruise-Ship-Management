@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Head Cook Registration | Cruise Ship Management</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-visual">
+            <div class="auth-overlay"></div>
+            <div class="auth-content">
+                <h1>Kitchen Management</h1>
+                <p>Register to manage catering orders, coordinate kitchen operations, and ensure excellent service delivery.</p>
+                <div class="auth-features">
+                    <div class="auth-feature">
+                        <span>🍳</span>
+                        <p>Order Management</p>
+                    </div>
+                    <div class="auth-feature">
+                        <span>📋</span>
+                        <p>Kitchen Coordination</p>
+                    </div>
+                    <div class="auth-feature">
+                        <span>🚚</span>
+                        <p>Dispatch Control</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="auth-form-container">
+            <div class="auth-header">
+                <a href="login.html" class="auth-back">← Back to Login</a>
+                <h2>Head Cook Registration</h2>
+                <p>Create your head cook account</p>
+            </div>
+            
+            <form id="headCookRegisterForm" class="auth-form">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" class="form-control" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Head Cook Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="headcook@cruise.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="employeeId">Employee ID</label>
+                    <input type="text" id="employeeId" class="form-control" placeholder="Enter your employee ID" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="kitchenSection">Kitchen Section</label>
+                    <select id="kitchenSection" class="form-control" required>
+                        <option value="">Select Kitchen Section</option>
+                        <option value="main-kitchen">Main Kitchen</option>
+                        <option value="pastry">Pastry & Bakery</option>
+                        <option value="cold-kitchen">Cold Kitchen</option>
+                        <option value="hot-kitchen">Hot Kitchen</option>
+                        <option value="beverage">Beverage Station</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="headCookCode">Head Cook Code</label>
+                    <input type="text" id="headCookCode" class="form-control" placeholder="Enter authorization code" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" class="form-control" placeholder="Create secure password (min 8 characters)" required minlength="8">
+                        <button type="button" class="password-toggle" id="togglePassword">
+                            <span class="eye-icon">👁️</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="confirmPassword" class="form-control" placeholder="Re-enter your password" required minlength="8">
+                        <button type="button" class="password-toggle" id="toggleConfirmPassword">
+                            <span class="eye-icon">👁️</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="terms" required>
+                        <span>I agree to the Terms of Service and Privacy Policy</span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full btn-auth">
+                    <span>Register as Head Cook</span>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="login.html">Sign In</a></p>
+            </div>
+
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="../../js/firebase-config.js"></script>
+    <script>
+        // Password toggle functionality
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordField = document.getElementById('password');
+            passwordField.type = passwordField.type === 'password' ? 'text' : 'password';
+        });
+
+        document.getElementById('toggleConfirmPassword').addEventListener('click', function() {
+            const confirmPasswordField = document.getElementById('confirmPassword');
+            confirmPasswordField.type = confirmPasswordField.type === 'password' ? 'text' : 'password';
+        });
+
+        // Registration form handler
+        document.getElementById('headCookRegisterForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const employeeId = document.getElementById('employeeId').value.trim();
+            const kitchenSection = document.getElementById('kitchenSection').value;
+            const headCookCode = document.getElementById('headCookCode').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const messageDiv = document.getElementById('message');
+
+            // Validate head cook code (you should change this to your actual head cook code)
+            if (headCookCode !== 'CRUISE2026HEADCOOK') {
+                messageDiv.textContent = 'Invalid head cook authorization code';
+                messageDiv.style.color = 'red';
+                return;
+            }
+
+            // Validate password match
+            if (password !== confirmPassword) {
+                messageDiv.textContent = 'Passwords do not match';
+                messageDiv.style.color = 'red';
+                return;
+            }
+
+            try {
+                messageDiv.textContent = 'Creating account...';
+                messageDiv.style.color = '#0066cc';
+
+                // Create user account
+                const userCredential = await firebase.auth().createUserWithEmailAndPassword(email, password);
+                const user = userCredential.user;
+
+                // Update profile with display name
+                await user.updateProfile({
+                    displayName: fullName
+                });
+
+                // Store additional user data in Firestore
+                await firebase.firestore().collection('users').doc(user.uid).set({
+                    uid: user.uid,
+                    email: email,
+                    displayName: fullName,
+                    employeeId: employeeId,
+                    kitchenSection: kitchenSection,
+                    role: 'head-cook',
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    lastLogin: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                messageDiv.textContent = 'Registration successful! Redirecting...';
+                messageDiv.style.color = 'green';
+
+                // Redirect to dashboard
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+
+            } catch (error) {
+                console.error('Registration error:', error);
+                messageDiv.textContent = error.message;
+                messageDiv.style.color = 'red';
+            }
+        });
+    </script>
+</body>
+</html>

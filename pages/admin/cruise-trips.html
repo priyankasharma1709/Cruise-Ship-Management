@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cruise Trips Management | Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .trips-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 30px;
+            min-height: 90vh;
+        }
+
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .btn-add-trip {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .btn-add-trip:hover {
+            transform: translateY(-2px);
+        }
+
+        .trips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .trip-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .trip-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+
+        .trip-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 16px;
+        }
+
+        .trip-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 4px;
+        }
+
+        .trip-status {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .trip-status.upcoming { background: #d1fae5; color: #065f46; }
+        .trip-status.ongoing { background: #dbeafe; color: #1e40af; }
+        .trip-status.completed { background: #e5e7eb; color: #374151; }
+        .trip-status.cancelled { background: #fee2e2; color: #991b1b; }
+
+        .trip-details {
+            margin: 16px 0;
+        }
+
+        .trip-detail-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+
+        .trip-icon {
+            font-size: 1.1rem;
+        }
+
+        .trip-price {
+            background: #f3f4f6;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+
+        .trip-price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            font-size: 0.85rem;
+        }
+
+        .trip-availability {
+            margin: 12px 0;
+        }
+
+        .availability-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .availability-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #059669);
+            transition: width 0.3s;
+        }
+
+        .trip-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-edit { background: #dbeafe; color: #1e40af; }
+        .btn-edit:hover { background: #bfdbfe; }
+        
+        .btn-delete { background: #fee2e2; color: #991b1b; }
+        .btn-delete:hover { background: #fecaca; }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a202c;
+        }
+
+        .modal-close {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #9ca3af;
+            background: none;
+            border: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6b7280;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="trips-container">
+        <!-- Back Navigation -->
+        <div style="margin-bottom: 20px;">
+            <a href="dashboard.html" style="display: inline-flex; align-items: center; gap: 8px; 
+                                            color: #667eea; text-decoration: none; font-weight: 600;">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+        <div class="header-actions">
+            <div>
+                <h1>🚢 Cruise Trips Management</h1>
+                <p style="color: #6b7280; margin-top: 8px;">Schedule and manage cruise trips</p>
+            </div>
+            <button class="btn-add-trip" onclick="openAddTripModal()">
+                ➕ Add New Trip
+            </button>
+        </div>
+
+        <div id="tripsGrid" class="trips-grid">
+            <!-- Loading state -->
+            <div id="loadingState" style="grid-column: 1/-1; text-align: center; padding: 60px;">
+                <div style="font-size: 3rem; margin-bottom: 16px;">⏳</div>
+                <h3>Loading cruise trips...</h3>
+                <p style="color: #6b7280;">Please wait</p>
+            </div>
+        </div>
+
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-state-icon">🚢</div>
+            <h3>No trips scheduled yet</h3>
+            <p>Click "Add New Trip" to create your first cruise trip</p>
+        </div>
+    </div>
+
+    <!-- Add/Edit Trip Modal -->
+    <div id="tripModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Add New Cruise Trip</h2>
+                <button class="modal-close" onclick="closeTripModal()">×</button>
+            </div>
+
+            <form id="tripForm" onsubmit="handleTripSubmit(event)">
+                <input type="hidden" id="tripId">
+
+                <div class="form-group">
+                    <label class="form-label">Trip Name *</label>
+                    <input type="text" id="tripName" class="form-input" 
+                           placeholder="e.g., Caribbean Paradise" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Destination *</label>
+                    <input type="text" id="destination" class="form-input" 
+                           placeholder="e.g., Caribbean Islands" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Departure Port *</label>
+                        <input type="text" id="departurePort" class="form-input" 
+                               placeholder="e.g., Miami, USA" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Arrival Port *</label>
+                        <input type="text" id="arrivalPort" class="form-input" 
+                               placeholder="e.g., Miami, USA" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Departure Date *</label>
+                        <input type="date" id="departureDate" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Return Date *</label>
+                        <input type="date" id="returnDate" class="form-input" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Total Capacity *</label>
+                    <input type="number" id="totalCapacity" class="form-input" 
+                           placeholder="e.g., 2000" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Pricing *</label>
+                    <div class="form-row">
+                        <input type="number" id="priceEconomy" class="form-input" 
+                               placeholder="Economy $" min="0" step="0.01" required>
+                        <input type="number" id="priceDeluxe" class="form-input" 
+                               placeholder="Deluxe $" min="0" step="0.01" required>
+                        <input type="number" id="priceSuite" class="form-input" 
+                               placeholder="Suite $" min="0" step="0.01" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="description" class="form-textarea" 
+                              placeholder="Describe the cruise experience..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <span id="submitBtnText">Create Trip</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../js/firebase-config.js"></script>
+    <script src="../../js/cruise-trips.js"></script>
+    <script>
+        // Initialize
+        let editingTripId = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            console.log('🚢 Cruise Trips Management Page Loaded');
+            
+            // Initialize cruise trips manager
+            if (window.firebase && window.db) {
+                console.log('✅ Firebase detected, using Firebase mode');
+                cruiseTripsManager.initialize(db, auth);
+            } else {
+                console.log('⚠️ Firebase not detected, using demo mode');
+                cruiseTripsManager.initialize(null, null);
+            }
+
+            // Load trips
+            console.log('📥 Loading trips...');
+            await loadTrips();
+        });
+
+        // Load and display all trips
+        async function loadTrips() {
+            const loadingState = document.getElementById('loadingState');
+            const tripsGrid = document.getElementById('tripsGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            try {
+                console.log('🔄 Fetching trips from database...');
+                const trips = await cruiseTripsManager.getAllTrips();
+                console.log(`📊 Found ${trips.length} trips`);
+                
+                // Hide loading state
+                if (loadingState) loadingState.style.display = 'none';
+
+                if (trips.length === 0) {
+                    console.log('📭 No trips found, showing empty state');
+                    tripsGrid.style.display = 'none';
+                    emptyState.style.display = 'block';
+                    return;
+                }
+
+                console.log('✅ Displaying trips...');
+                tripsGrid.style.display = 'grid';
+                emptyState.style.display = 'none';
+                tripsGrid.innerHTML = '';
+
+                trips.forEach(trip => {
+                    const card = createTripCard(trip);
+                    tripsGrid.appendChild(card);
+                });
+
+                console.log('✅ All trips loaded successfully');
+
+            } catch (error) {
+                console.error('❌ Error loading trips:', error);
+                if (loadingState) loadingState.style.display = 'none';
+                
+                tripsGrid.innerHTML = `
+                    <div style="grid-column: 1/-1; background: white; padding: 40px; border-radius: 12px; text-align: center;">
+                        <h3 style="color: #e53e3e; margin-bottom: 16px;">⚠️ Error Loading Trips</h3>
+                        <p style="color: #6b7280; margin-bottom: 20px;">${error.message || 'Unknown error occurred'}</p>
+                        <button onclick="location.reload()" 
+                                style="padding: 12px 24px; background: #667eea; color: white; border: none; 
+                                       border-radius: 8px; cursor: pointer; font-weight: 600;">
+                            🔄 Reload Page
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // Create trip card element
+        function createTripCard(trip) {
+            const card = document.createElement('div');
+            card.className = 'trip-card';
+
+            const availabilityPercent = (trip.bookedSeats / trip.totalCapacity * 100).toFixed(0);
+            const remainingPercent = 100 - availabilityPercent;
+
+            card.innerHTML = `
+                <div class="trip-header">
+                    <div>
+                        <div class="trip-name">${trip.tripName}</div>
+                        <div style="color: #6b7280; font-size: 0.9rem;">${trip.destination}</div>
+                    </div>
+                    <span class="trip-status ${trip.status}">${trip.status}</span>
+                </div>
+
+                <div class="trip-details">
+                    <div class="trip-detail-row">
+                        <span class="trip-icon">🛳️</span>
+                        <span>${trip.departurePort}</span>
+                    </div>
+                    <div class="trip-detail-row">
+                        <span class="trip-icon">📅</span>
+                        <span>${formatDate(trip.departureDate)} - ${formatDate(trip.returnDate)}</span>
+                    </div>
+                    <div class="trip-detail-row">
+                        <span class="trip-icon">⏱️</span>
+                        <span>${trip.duration} days</span>
+                    </div>
+                </div>
+
+                <div class="trip-price">
+                    <div class="trip-price-row">
+                        <span>Economy:</span>
+                        <strong>$${trip.price.economy}</strong>
+                    </div>
+                    <div class="trip-price-row">
+                        <span>Deluxe:</span>
+                        <strong>$${trip.price.deluxe}</strong>
+                    </div>
+                    <div class="trip-price-row">
+                        <span>Suite:</span>
+                        <strong>$${trip.price.suite}</strong>
+                    </div>
+                </div>
+
+                <div class="trip-availability">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px;">
+                        <span>Capacity: ${trip.bookedSeats}/${trip.totalCapacity}</span>
+                        <span style="color: #10b981; font-weight: 600;">${trip.availableSeats} available</span>
+                    </div>
+                    <div class="availability-bar">
+                        <div class="availability-fill" style="width: ${availabilityPercent}%"></div>
+                    </div>
+                </div>
+
+                <div class="trip-actions">
+                    <button class="btn-action btn-edit" onclick="editTrip('${trip.id}')">
+                        ✏️ Edit
+                    </button>
+                    <button class="btn-action btn-delete" onclick="deleteTrip('${trip.id}')">
+                        🗑️ Delete
+                    </button>
+                </div>
+            `;
+
+            return card;
+        }
+
+        // Open modal for adding new trip
+        function openAddTripModal() {
+            editingTripId = null;
+            document.getElementById('modalTitle').textContent = 'Add New Cruise Trip';
+            document.getElementById('submitBtnText').textContent = 'Create Trip';
+            document.getElementById('tripForm').reset();
+            document.getElementById('tripId').value = '';
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('departureDate').min = today;
+            document.getElementById('returnDate').min = today;
+            
+            document.getElementById('tripModal').classList.add('active');
+        }
+
+        // Edit trip
+        async function editTrip(tripId) {
+            try {
+                const trip = await cruiseTripsManager.getTrip(tripId);
+                if (!trip) {
+                    alert('Trip not found');
+                    return;
+                }
+
+                editingTripId = tripId;
+                document.getElementById('modalTitle').textContent = 'Edit Cruise Trip';
+                document.getElementById('submitBtnText').textContent = 'Update Trip';
+                
+                // Fill form with trip data
+                document.getElementById('tripId').value = tripId;
+                document.getElementById('tripName').value = trip.tripName;
+                document.getElementById('destination').value = trip.destination;
+                document.getElementById('departurePort').value = trip.departurePort;
+                document.getElementById('arrivalPort').value = trip.arrivalPort || trip.departurePort;
+                document.getElementById('departureDate').value = trip.departureDate;
+                document.getElementById('returnDate').value = trip.returnDate;
+                document.getElementById('totalCapacity').value = trip.totalCapacity;
+                document.getElementById('priceEconomy').value = trip.price.economy;
+                document.getElementById('priceDeluxe').value = trip.price.deluxe;
+                document.getElementById('priceSuite').value = trip.price.suite;
+                document.getElementById('description').value = trip.description || '';
+                
+                document.getElementById('tripModal').classList.add('active');
+
+            } catch (error) {
+                console.error('Error loading trip:', error);
+                alert('Failed to load trip details');
+            }
+        }
+
+        // Close modal
+        function closeTripModal() {
+            document.getElementById('tripModal').classList.remove('active');
+            document.getElementById('tripForm').reset();
+            editingTripId = null;
+        }
+
+        // Handle form submission
+        async function handleTripSubmit(event) {
+            event.preventDefault();
+
+            const tripData = {
+                tripName: document.getElementById('tripName').value,
+                destination: document.getElementById('destination').value,
+                departurePort: document.getElementById('departurePort').value,
+                arrivalPort: document.getElementById('arrivalPort').value,
+                departureDate: document.getElementById('departureDate').value,
+                returnDate: document.getElementById('returnDate').value,
+                totalCapacity: document.getElementById('totalCapacity').value,
+                priceEconomy: document.getElementById('priceEconomy').value,
+                priceDeluxe: document.getElementById('priceDeluxe').value,
+                priceSuite: document.getElementById('priceSuite').value,
+                description: document.getElementById('description').value
+            };
+
+            // Validate dates
+            if (new Date(tripData.returnDate) <= new Date(tripData.departureDate)) {
+                alert('Return date must be after departure date');
+                return;
+            }
+
+            try {
+                const submitBtn = document.querySelector('.btn-submit');
+                submitBtn.disabled = true;
+                submitBtn.textContent = editingTripId ? 'Updating...' : 'Creating...';
+
+                if (editingTripId) {
+                    // Update existing trip
+                    await cruiseTripsManager.updateTrip(editingTripId, tripData);
+                    alert('✅ Trip updated successfully! Changes will appear on homepage.');
+                    notifyHomepageUpdate();
+                } else {
+                    // Add new trip
+                    await cruiseTripsManager.addCruiseTrip(tripData);
+                    alert('✅ Trip created successfully! It will now appear on the homepage.');
+                    notifyHomepageUpdate();
+                }
+
+                closeTripModal();
+                await loadTrips();
+
+            } catch (error) {
+                console.error('Error saving trip:', error);
+                alert('Failed to save trip. Please try again.');
+            } finally {
+                const submitBtn = document.querySelector('.btn-submit');
+                submitBtn.disabled = false;
+                submitBtn.textContent = editingTripId ? 'Update Trip' : 'Create Trip';
+            }
+        }
+
+        // Delete trip
+        async function deleteTrip(tripId) {
+            if (!confirm('Are you sure you want to delete this trip? This action cannot be undone.')) {
+                return;
+            }
+
+            try {
+                await cruiseTripsManager.deleteTrip(tripId);
+                alert('✅ Trip deleted successfully. Homepage will be updated.');
+                notifyHomepageUpdate();
+                await loadTrips();
+
+            } catch (error) {
+                console.error('Error deleting trip:', error);
+                alert('Failed to delete trip. Please try again.');
+            }
+        }
+
+        // Notify homepage to refresh cruise trips
+        function notifyHomepageUpdate() {
+            // Trigger storage event for other tabs/windows
+            const event = new StorageEvent('storage', {
+                key: 'cruise_trips',
+                newValue: localStorage.getItem('cruise_trips'),
+                url: window.location.href
+            });
+            window.dispatchEvent(event);
+            
+            // Also set a flag for single-page updates
+            localStorage.setItem('cruise_trips_updated', Date.now().toString());
+            
+            console.log('📢 Homepage notified of cruise trip changes');
+        }
+
+        // Format date for display
+        function formatDate(dateString) {
+            const options = { month: 'short', day: 'numeric', year: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        // Close modal on outside click
+        document.getElementById('tripModal').addEventListener('click', (e) => {
+            if (e.target.id === 'tripModal') {
+                closeTripModal();
+            }
+        });
+    </script>
+</body>
+</html>

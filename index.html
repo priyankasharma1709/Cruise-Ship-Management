@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cruise Ship Management System - Modern platform for cruise ship operations">
+    <meta name="keywords" content="cruise, ship, management, booking, catering">
+    <title>Cruise Ship Management | Your Voyage, Simplified</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">⚓</span>
+                <span class="logo-text">Cruise<span class="logo-accent">Ship</span></span>
+            </div>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#upcoming-cruises" class="nav-link">Upcoming Cruises</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <button class="btn btn-outline" id="loginBtn">Login</button>
+                <button class="btn btn-primary" id="signupBtn">Get Started</button>
+            </div>
+            
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <!-- Background with Cruise Ship Video -->
+        <div class="hero-background">
+            <div class="hero-video-container">
+                <video autoplay muted loop playsinline class="hero-bg-video">
+                    <source src="Ship.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="hero-overlay"></div>
+            <div class="hero-gradient-overlay"></div>
+            
+            <!-- Underwater 3D Scene -->
+            <!-- Light Rays from Surface -->
+            <div class="light-rays">
+                <div class="light-ray ray-1"></div>
+                <div class="light-ray ray-2"></div>
+                <div class="light-ray ray-3"></div>
+                <div class="light-ray ray-4"></div>
+            </div>
+            
+            <!-- Bubbles Rising -->
+            <div class="bubbles-container">
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+                <div class="bubble bubble-3"></div>
+                <div class="bubble bubble-4"></div>
+                <div class="bubble bubble-5"></div>
+                <div class="bubble bubble-6"></div>
+                <div class="bubble bubble-7"></div>
+                <div class="bubble bubble-8"></div>
+                <div class="bubble bubble-9"></div>
+                <div class="bubble bubble-10"></div>
+            </div>
+            
+            <!-- Swimming Fish -->
+            <div class="underwater-fish">
+                <!-- Large Fish -->
+                <div class="fish fish-large fish-1">
+                    <div class="fish-body">🐠</div>
+                </div>
+                <div class="fish fish-large fish-2">
+                    <div class="fish-body">🐟</div>
+                </div>
+                <div class="fish fish-large fish-3">
+                    <div class="fish-body">🐡</div>
+                </div>
+                
+                <!-- Medium Fish -->
+                <div class="fish fish-medium fish-4">
+                    <div class="fish-body">🐠</div>
+                </div>
+                <div class="fish fish-medium fish-5">
+                    <div class="fish-body">🐟</div>
+                </div>
+                <div class="fish fish-medium fish-6">
+                    <div class="fish-body">🐡</div>
+                </div>
+                
+                <!-- Small Fish School -->
+                <div class="fish fish-small fish-7">
+                    <div class="fish-body">🐠</div>
+                </div>
+                <div class="fish fish-small fish-8">
+                    <div class="fish-body">🐟</div>
+                </div>
+                <div class="fish fish-small fish-9">
+                    <div class="fish-body">🐠</div>
+                </div>
+                <div class="fish fish-small fish-10">
+                    <div class="fish-body">🐟</div>
+                </div>
+            </div>
+            
+            <!-- Treasure Chests -->
+            <div class="treasure-elements">
+                <div class="treasure treasure-1">
+                    <div class="treasure-chest">💎</div>
+                    <div class="treasure-glow"></div>
+                </div>
+                <div class="treasure treasure-2">
+                    <div class="treasure-chest">👑</div>
+                    <div class="treasure-glow"></div>
+                </div>
+                <div class="treasure treasure-3">
+                    <div class="treasure-chest">⚱️</div>
+                    <div class="treasure-glow"></div>
+                </div>
+            </div>
+            
+            <!-- Seaweed and Coral -->
+            <div class="seaweed-container">
+                <div class="seaweed seaweed-1">🌿</div>
+                <div class="seaweed seaweed-2">🌿</div>
+                <div class="seaweed seaweed-3">🌿</div>
+                <div class="seaweed seaweed-4">🌿</div>
+                <div class="coral coral-1">🪸</div>
+                <div class="coral coral-2">🪸</div>
+            </div>
+            
+            <!-- Jellyfish -->
+            <div class="jellyfish-container">
+                <div class="jellyfish jellyfish-1">🪼</div>
+                <div class="jellyfish jellyfish-2">🪼</div>
+                <div class="jellyfish jellyfish-3">🪼</div>
+            </div>
+            
+            <!-- Floating Particles -->
+            <div class="particles">
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+            </div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-badge fade-in-up">
+                <span class="badge-icon">✨</span>
+                <span>Premium Cruise Experience</span>
+            </div>
+            
+            <div class="hero-text">
+                <h1 class="hero-title fade-in-up delay-1">
+                    Your Voyage,<br>
+                    <span class="gradient-text-hero">Simplified</span>
+                </h1>
+                <p class="hero-subtitle fade-in-up delay-2">
+                    Experience luxury at sea with our advanced cruise management platform. 
+                    Order services, book facilities, and enjoy seamless voyage experiences.
+                </p>
+                <div class="hero-buttons fade-in-up delay-3">
+                    <button class="btn btn-hero" id="heroGetStarted">
+                        <span class="btn-text">Start Your Journey</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                    <button class="btn btn-glass" id="learnMore">
+                        <span class="btn-icon">▶</span>
+                        <span class="btn-text">Watch Video</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="hero-stats-container fade-in-up delay-4">
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-number counter" data-target="10000">10K+</div>
+                        <div class="stat-label">Happy Voyagers</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-number counter" data-target="50">50+</div>
+                        <div class="stat-label">Services</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-icon">⏰</div>
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <span>Scroll Down</span>
+            <div class="scroll-line"></div>
+        </div>
+        
+        <!-- Wave Animation at Bottom -->
+        <div class="wave-container">
+            <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+                <defs>
+                    <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+                </defs>
+                <g class="parallax">
+                    <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(255,255,255,0.05)" />
+                    <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(255,255,255,0.1)" />
+                    <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(255,255,255,0.15)" />
+                    <use xlink:href="#gentle-wave" x="48" y="7" fill="rgba(255,255,255,0.2)" />
+                </g>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Features</span>
+                <h2 class="section-title">Everything You Need at Your Fingertips</h2>
+                <p class="section-subtitle">Comprehensive cruise management solutions for an unforgettable voyage</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" onclick="openServiceModal('catering')" style="cursor: pointer;">
+                    <div class="feature-icon">🍽️</div>
+                    <h3 class="feature-title">Catering Services</h3>
+                    <p class="feature-description">Order gourmet meals, snacks, and beverages directly to your cabin with our digital menu.</p>
+                    <a href="#" class="feature-link" onclick="event.preventDefault(); event.stopPropagation(); openServiceModal('catering')">Explore Menu →</a>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100" onclick="openServiceModal('movie')" style="cursor: pointer;">
+                    <div class="feature-icon">🎬</div>
+                    <h3 class="feature-title">Movie Bookings</h3>
+                    <p class="feature-description">Reserve seats for resort movies with real-time availability and oceanview theaters.</p>
+                    <a href="#" class="feature-link" onclick="event.preventDefault(); event.stopPropagation(); openServiceModal('movie')">Book Tickets →</a>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200" onclick="openServiceModal('beauty')" style="cursor: pointer;">
+                    <div class="feature-icon">💅</div>
+                    <h3 class="feature-title">Beauty & Wellness</h3>
+                    <p class="feature-description">Schedule appointments at our luxury spa and beauty salon for ultimate relaxation.</p>
+                    <a href="#" class="feature-link" onclick="event.preventDefault(); event.stopPropagation(); openServiceModal('beauty')">Book Session →</a>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" onclick="openServiceModal('fitness')" style="cursor: pointer;">
+                    <div class="feature-icon">💪</div>
+                    <h3 class="feature-title">Fitness Center</h3>
+                    <p class="feature-description">Reserve gym equipment and personal training sessions to stay fit during your voyage.</p>
+                    <a href="#" class="feature-link" onclick="event.preventDefault(); event.stopPropagation(); openServiceModal('fitness')">Reserve Now →</a>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100" onclick="openServiceModal('party')" style="cursor: pointer;">
+                    <div class="feature-icon">🎉</div>
+                    <h3 class="feature-title">Party Halls</h3>
+                    <p class="feature-description">Book elegant halls for celebrations, weddings, business meetings, and special events.</p>
+                    <a href="#" class="feature-link" onclick="event.preventDefault(); event.stopPropagation(); openServiceModal('party')">View Venues →</a>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200" onclick="openServiceModal('stationery')" style="cursor: pointer;">
+                    <div class="feature-icon">📝</div>
+                    <h3 class="feature-title">Stationery & Gifts</h3>
+                    <p class="feature-description">Order gift items, chocolates, books, and souvenirs delivered to your doorstep.</p>
+                    <a href="#" class="feature-link" onclick="event.preventDefault(); event.stopPropagation(); openServiceModal('stationery')">Shop Now →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Services</span>
+                <h2 class="section-title">Tailored for Every Role</h2>
+                <p class="section-subtitle">Specialized dashboards for passengers and crew members</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card service-voyager">
+                    <div class="service-header">
+                        <div class="service-icon">👤</div>
+                        <h3 class="service-title">Voyager Portal</h3>
+                    </div>
+                    <ul class="service-list">
+                        <li>✓ Order catering & stationery</li>
+                        <li>✓ Book facilities & services</li>
+                        <li>✓ View order history</li>
+                        <li>✓ Track bookings in real-time</li>
+                        <li>✓ 24/7 customer support</li>
+                    </ul>
+                    <button class="btn btn-service" data-role="voyager">Access Portal</button>
+                </div>
+                
+                <div class="service-card service-admin">
+                    <div class="service-header">
+                        <div class="service-icon">👨‍💼</div>
+                        <h3 class="service-title">Admin Dashboard</h3>
+                    </div>
+                    <ul class="service-list">
+                        <li>✓ Manage inventory & items</li>
+                        <li>✓ Voyager registration</li>
+                        <li>✓ Edit menu items</li>
+                        <li>✓ System configuration</li>
+                        <li>✓ Analytics & reports</li>
+                    </ul>
+                    <button class="btn btn-service" data-role="admin">Admin Login</button>
+                </div>
+                
+                <div class="service-card service-manager">
+                    <div class="service-header">
+                        <div class="service-icon">📊</div>
+                        <h3 class="service-title">Manager Console</h3>
+                    </div>
+                    <ul class="service-list">
+                        <li>✓ View all bookings</li>
+                        <li>✓ Monitor facility usage</li>
+                        <li>✓ Generate reports</li>
+                        <li>✓ Department oversight</li>
+                        <li>✓ Performance metrics</li>
+                    </ul>
+                    <button class="btn btn-service" data-role="manager">Manager Login</button>
+                </div>
+                
+                <div class="service-card service-staff">
+                    <div class="service-header">
+                        <div class="service-icon">👨‍🍳</div>
+                        <h3 class="service-title">Staff Portal</h3>
+                    </div>
+                    <ul class="service-list">
+                        <li>✓ View assigned orders</li>
+                        <li>✓ Update order status</li>
+                        <li>✓ Dispatch management</li>
+                        <li>✓ Inventory tracking</li>
+                        <li>✓ Department coordination</li>
+                    </ul>
+                    <button class="btn btn-service" data-role="staff">Staff Login</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Cruises Section -->
+    <section class="upcoming-cruises" id="upcoming-cruises">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Upcoming Trips</span>
+                <h2 class="section-title">Sail with Us on Upcoming Cruises</h2>
+                <p class="section-subtitle">Explore our upcoming cruise batches and reserve your spot for an unforgettable journey</p>
+            </div>
+            
+            <div class="cruises-grid" id="cruisesGrid">
+                <!-- Dynamic cruise cards will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <span class="section-tag">About Us</span>
+                    <h2 class="section-title">Revolutionizing Cruise Experiences</h2>
+                    <p class="about-text">
+                        We've transformed the traditional cruise ship experience by eliminating the hassle of 
+                        walkie-talkie orders and long department queues. Our digital platform connects passengers 
+                        with all ship services seamlessly.
+                    </p>
+                    <p class="about-text">
+                        Built with cutting-edge technology and designed for user experience, our system ensures 
+                        that every voyager enjoys a luxurious, stress-free journey from boarding to disembarkation.
+                    </p>
+                    
+                    <div class="about-features">
+                        <div class="about-feature-item">
+                            <span class="about-feature-icon">⚡</span>
+                            <div>
+                                <h4>Instant Access</h4>
+                                <p>Real-time ordering and booking</p>
+                            </div>
+                        </div>
+                        <div class="about-feature-item">
+                            <span class="about-feature-icon">🔒</span>
+                            <div>
+                                <h4>Secure Platform</h4>
+                                <p>Enterprise-grade security</p>
+                            </div>
+                        </div>
+                        <div class="about-feature-item">
+                            <span class="about-feature-icon">📱</span>
+                            <div>
+                                <h4>Mobile Friendly</h4>
+                                <p>Access from any device</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-visual">
+                    <div class="about-image-card">
+                        <div class="image-placeholder">
+                            <span class="placeholder-icon">🚢</span>
+                            <p>Modern Cruise Management</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Embark on Your Journey?</h2>
+                <p class="cta-subtitle">Join thousands of satisfied voyagers experiencing seamless cruise services</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-cta" id="ctaSignup">Create Account</button>
+                    <button class="btn btn-outline-white" id="ctaDemo">Request Demo</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Contact</span>
+                <h2 class="section-title">Get in Touch</h2>
+                <p class="section-subtitle">Have questions? We're here to help</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>vcare@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 7500379873</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🌐</div>
+                        <div>
+                            <h4>Support</h4>
+                            <p>24/7 Available</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-input" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-input" rows="5" placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <span class="logo-icon">⚓</span>
+                        <span class="logo-text">CruiseShip</span>
+                    </div>
+                    <p class="footer-description">
+                        Transforming cruise experiences with modern technology and exceptional service.
+                    </p>
+                </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Catering</a></li>
+                        <li><a href="#">Bookings</a></li>
+                        <li><a href="#">Fitness</a></li>
+                        <li><a href="#">Events</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4 class="footer-title">Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">GDPR</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Cruise Ship Management. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">Facebook</a>
+                    <a href="#" class="social-link">Twitter</a>
+                    <a href="#" class="social-link">Instagram</a>
+                    <a href="#" class="social-link">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            
+            <div class="modal-header">
+                <h2>Select Your Role</h2>
+                <p>Choose your login type to continue</p>
+            </div>
+            
+            <div class="role-grid">
+                <a href="pages/voyager/login.html" class="role-card">
+                    <div class="role-icon">👤</div>
+                    <h3>Voyager</h3>
+                    <p>Passenger Portal</p>
+                </a>
+                
+                <a href="pages/admin/login.html" class="role-card">
+                    <div class="role-icon">👨‍💼</div>
+                    <h3>Admin</h3>
+                    <p>System Administrator</p>
+                </a>
+                
+                <a href="pages/manager/login.html" class="role-card">
+                    <div class="role-icon">📊</div>
+                    <h3>Manager</h3>
+                    <p>Operations Manager</p>
+                </a>
+                
+                <a href="pages/head-cook/login.html" class="role-card">
+                    <div class="role-icon">👨‍🍳</div>
+                    <h3>Head Cook</h3>
+                    <p>Kitchen Management</p>
+                </a>
+                
+                <a href="pages/supervisor/login.html" class="role-card">
+                    <div class="role-icon">📦</div>
+                    <h3>Supervisor</h3>
+                    <p>Department Supervisor</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cruise Application Modal -->
+    <div class="modal" id="applicationModal">
+        <div class="modal-overlay" id="applicationModalOverlay"></div>
+        <div class="modal-content application-modal-content">
+            <button class="modal-close" id="closeApplicationModal">&times;</button>
+            
+            <div class="modal-header">
+                <h2>Apply for Cruise</h2>
+                <p id="selectedCruiseName">Complete the form below to reserve your spot</p>
+            </div>
+            
+            <form id="cruiseApplicationForm" class="application-form">
+                <input type="hidden" id="cruiseId" name="cruiseId">
+                <input type="hidden" id="cruiseName" name="cruiseName">
+                <input type="hidden" id="cruiseDestination" name="cruiseDestination">
+                <input type="hidden" id="cruiseDepartureDate" name="cruiseDepartureDate">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="applicantName">Full Name *</label>
+                        <input type="text" id="applicantName" name="applicantName" required placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="applicantEmail">Email Address *</label>
+                        <input type="email" id="applicantEmail" name="applicantEmail" required placeholder="your.email@example.com">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="applicantPhone">Phone Number *</label>
+                        <input type="tel" id="applicantPhone" name="applicantPhone" required placeholder="+1 (555) 000-0000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="applicantAge">Age *</label>
+                        <input type="number" id="applicantAge" name="applicantAge" required placeholder="18" min="1" max="120">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="applicantGender">Gender *</label>
+                        <select id="applicantGender" name="applicantGender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="numberOfPassengers">Number of Passengers *</label>
+                        <input type="number" id="numberOfPassengers" name="numberOfPassengers" required placeholder="1" min="1" max="10">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="applicantAddress">Address *</label>
+                    <textarea id="applicantAddress" name="applicantAddress" required placeholder="Enter your full address" rows="3"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cabinType">Preferred Cabin Type *</label>
+                        <select id="cabinType" name="cabinType" required>
+                            <option value="">Select Cabin Type</option>
+                            <option value="Interior">Interior Cabin</option>
+                            <option value="Oceanview">Ocean View Cabin</option>
+                            <option value="Balcony">Balcony Cabin</option>
+                            <option value="Suite">Suite</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="emergencyContact">Emergency Contact *</label>
+                        <input type="tel" id="emergencyContact" name="emergencyContact" required placeholder="+1 (555) 000-0000">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="specialRequests">Special Requests (Optional)</label>
+                    <textarea id="specialRequests" name="specialRequests" placeholder="Any dietary restrictions, accessibility needs, or special requests..." rows="3"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" id="cancelApplication">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <span>Submit Application</span>
+                        <span class="btn-loader" style="display: none;">⏳</span>
+                    </button>
+                </div>
+            </form>
+            
+            <div id="applicationSuccess" class="application-success" style="display: none;">
+                <div class="success-icon">✅</div>
+                <h3>Application Submitted Successfully!</h3>
+                <p>Your cruise application has been received. Our team will review it and contact you within 24-48 hours.</p>
+                <button class="btn btn-primary" id="closeSuccessModal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script type="module" src="js/cruise-applications.js"></script>
+    <script src="js/cruise-trips.js"></script>
+    <script>
+        // Load upcoming cruise trips on homepage - DYNAMICALLY UPDATED BY ADMIN
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadHomepageCruiseTrips();
+        });
+
+        // Function to load cruise trips on homepage
+        async function loadHomepageCruiseTrips() {
+            // Initialize cruise trips manager
+            cruiseTripsManager.initialize(null, null);
+
+            try {
+                // Get all trips and filter for upcoming ones
+                let trips = await cruiseTripsManager.getAllTrips({ upcoming: true });
+                const cruisesGrid = document.getElementById('cruisesGrid');
+                
+                if (!cruisesGrid) {
+                    console.log('Cruises grid not found');
+                    return;
+                }
+
+                // Filter trips that haven't passed yet
+                const today = new Date().toISOString().split('T')[0];
+                trips = trips.filter(trip => trip.departureDate >= today && trip.status === 'upcoming');
+                
+                // Sort by date (earliest first)
+                trips.sort((a, b) => new Date(a.departureDate) - new Date(b.departureDate));
+
+                if (trips.length === 0) {
+                    cruisesGrid.innerHTML = `
+                        <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: #6b7280;">
+                            <div style="font-size: 4rem; margin-bottom: 16px;">🚢</div>
+                            <h3>No upcoming trips available</h3>
+                            <p>Check back soon for new cruise adventures!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                cruisesGrid.innerHTML = '';
+                
+                // Show up to 6 trips (or all if less than 6)
+                const displayTrips = trips.slice(0, 6);
+                
+                displayTrips.forEach(trip => {
+                        const card = document.createElement('div');
+                        card.className = 'cruise-card';
+                        card.style.cssText = `
+                            background: white;
+                            border-radius: 16px;
+                            overflow: hidden;
+                            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+                            transition: transform 0.3s;
+                            cursor: pointer;
+                        `;
+                        
+                        const availabilityPercent = (trip.bookedSeats / trip.totalCapacity * 100);
+                        const isAlmostFull = availabilityPercent > 80;
+                        
+                        card.innerHTML = `
+                            <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                                        display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+                                🚢
+                            </div>
+                            <div style="padding: 24px;">
+                                <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 8px;">${trip.tripName}</h3>
+                                <p style="color: #667eea; font-weight: 600; margin-bottom: 16px;">📍 ${trip.destination}</p>
+                                
+                                <div style="margin: 16px 0;">
+                                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px; color: #6b7280;">
+                                        <span>🛳️</span>
+                                        <span>${trip.departurePort}</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px; color: #6b7280;">
+                                        <span>📅</span>
+                                        <span>${formatTripDate(trip.departureDate)}</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px; color: #6b7280;">
+                                        <span>⏱️</span>
+                                        <span>${trip.duration} days</span>
+                                    </div>
+                                </div>
+
+                                <div style="background: #f3f4f6; padding: 16px; border-radius: 12px; margin: 16px 0;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                        <span style="color: #6b7280;">From</span>
+                                        <strong style="color: #667eea; font-size: 1.3rem;">$${trip.price.economy}</strong>
+                                    </div>
+                                </div>
+
+                                ${isAlmostFull ? `
+                                    <div style="background: #fef3c7; color: #92400e; padding: 12px; border-radius: 8px; 
+                                                text-align: center; font-weight: 600; margin-bottom: 16px;">
+                                        ⚠️ Only ${trip.availableSeats} seats left!
+                                    </div>
+                                ` : `
+                                    <div style="background: #d1fae5; color: #065f46; padding: 12px; border-radius: 8px; 
+                                                text-align: center; font-weight: 600; margin-bottom: 16px;">
+                                        ✅ ${trip.availableSeats} seats available
+                                    </div>
+                                `}
+
+                                <a href="pages/voyager/cruise-trips.html" 
+                                   style="display: block; width: 100%; padding: 14px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                                          color: white; text-align: center; border-radius: 12px; font-weight: 600; text-decoration: none;">
+                                    Book Now →
+                                </a>
+                            </div>
+                        `;
+                        
+                        card.addEventListener('mouseenter', () => {
+                            card.style.transform = 'translateY(-8px)';
+                        });
+                        card.addEventListener('mouseleave', () => {
+                            card.style.transform = 'translateY(0)';
+                        });
+                        
+                        cruisesGrid.appendChild(card);
+                    });
+
+                console.log(`Loaded ${displayTrips.length} cruise trips on homepage`);
+
+            } catch (error) {
+                console.error('Error loading cruise trips:', error);
+                const cruisesGrid = document.getElementById('cruisesGrid');
+                if (cruisesGrid) {
+                    cruisesGrid.innerHTML = `
+                        <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #e53e3e;">
+                            <p>⚠️ Failed to load cruise trips. Please refresh the page.</p>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        function formatTripDate(dateString) {
+            const options = { month: 'short', day: 'numeric', year: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        // Listen for localStorage changes (when admin adds/updates trips)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'cruise_trips') {
+                console.log('Cruise trips updated, reloading...');
+                loadHomepageCruiseTrips();
+            }
+        });
+
+        // Optional: Auto-refresh every 30 seconds to show latest trips
+        setInterval(() => {
+            loadHomepageCruiseTrips();
+        }, 30000);
+    </script>
+
+    <!-- Service Modals -->
+    <div id="serviceModal" class="service-modal">
+        <div class="modal-overlay" onclick="closeServiceModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeServiceModal()">✕</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Load Demo Data -->
+    <script src="js/demo-data.js"></script>
+    
+    <!-- Modal Functions -->
+    <script>
+        function openServiceModal(serviceType) {
+            const modal = document.getElementById('serviceModal');
+            const modalBody = document.getElementById('modalBody');
+            
+            // Add animation class
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('active'), 10);
+            
+            // Populate based on service type
+            switch(serviceType) {
+                case 'catering':
+                    showCateringMenu(modalBody);
+                    break;
+                case 'movie':
+                    showMovieSchedule(modalBody);
+                    break;
+                case 'beauty':
+                    showBeautyServices(modalBody);
+                    break;
+                case 'fitness':
+                    showFitnessServices(modalBody);
+                    break;
+                case 'party':
+                    showPartyHalls(modalBody);
+                    break;
+                case 'stationery':
+                    showStationery(modalBody);
+                    break;
+            }
+        }
+
+        function closeServiceModal() {
+            const modal = document.getElementById('serviceModal');
+            modal.classList.remove('active');
+            setTimeout(() => modal.style.display = 'none', 300);
+        }
+
+        function showCateringMenu(container) {
+            const menu = DemoDataService.getCateringMenu();
+            container.innerHTML = `
+                <div class="brochure-header">
+                    <div class="brochure-icon">🍽️</div>
+                    <h2>Catering Menu</h2>
+                    <p>Delicious meals delivered to your cabin</p>
+                </div>
+                <div class="brochure-grid">
+                    ${menu.slice(0, 6).map(item => `
+                        <div class="brochure-card">
+                            <div class="brochure-image">${item.icon}</div>
+                            <div class="brochure-details">
+                                <h3>${item.name}</h3>
+                                <p class="brochure-desc">${item.description}</p>
+                                <div class="brochure-meta">
+                                    <span class="brochure-rating">⭐ ${item.rating}</span>
+                                    <span class="brochure-time">⏱️ ${item.preparationTime}</span>
+                                </div>
+                                <div class="brochure-footer">
+                                    <span class="brochure-price">₹${item.price}</span>
+                                    <span class="brochure-category">${item.category}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="brochure-action">
+                    <button class="btn btn-primary" onclick="window.location.href='pages/voyager/dashboard.html'">
+                        View Full Menu & Order Now
+                    </button>
+                </div>
+            `;
+        }
+
+        function showMovieSchedule(container) {
+            const movies = DemoDataService.getMovieSchedules();
+            container.innerHTML = `
+                <div class="brochure-header">
+                    <div class="brochure-icon">🎬</div>
+                    <h2>Now Showing</h2>
+                    <p>Oceanview theaters with premium seating</p>
+                </div>
+                <div class="brochure-list">
+                    ${movies.map(movie => `
+                        <div class="brochure-movie-card">
+                            <div class="movie-poster">${movie.icon}</div>
+                            <div class="movie-info">
+                                <h3>${movie.title}</h3>
+                                <div class="movie-meta">
+                                    <span class="badge">${movie.genre}</span>
+                                    <span>⏱️ ${movie.duration}</span>
+                                    <span>🎭 ${movie.rating}</span>
+                                </div>
+                                <p class="movie-desc">${movie.description}</p>
+                                <div class="movie-showtimes">
+                                    <strong>📅 ${movie.date}</strong>
+                                    <div class="showtime-slots">
+                                        ${movie.showTimes.slice(0, 3).map(show => `
+                                            <span class="showtime-badge ${show.available < 10 ? 'limited' : ''}">
+                                                ${show.time} • ₹${show.price}
+                                                <small>(${show.available} seats)</small>
+                                            </span>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="brochure-action">
+                    <button class="btn btn-primary" onclick="window.location.href='pages/voyager/dashboard.html'">
+                        Book Tickets Now
+                    </button>
+                </div>
+            `;
+        }
+
+        function showBeautyServices(container) {
+            const services = DemoDataService.getBeautyServices();
+            container.innerHTML = `
+                <div class="brochure-header">
+                    <div class="brochure-icon">💅</div>
+                    <h2>Beauty & Spa Services</h2>
+                    <p>Luxury treatments for ultimate relaxation</p>
+                </div>
+                <div class="brochure-grid">
+                    ${services.map(service => `
+                        <div class="brochure-card">
+                            <div class="brochure-image">${service.icon}</div>
+                            <div class="brochure-details">
+                                <h3>${service.name}</h3>
+                                <p class="brochure-desc">${service.description}</p>
+                                <div class="brochure-meta">
+                                    <span>⏱️ ${service.duration}</span>
+                                    <span>${service.category}</span>
+                                </div>
+                                <div class="brochure-footer">
+                                    <span class="brochure-price">₹${service.price}</span>
+                                    <span class="badge">Available</span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="brochure-action">
+                    <button class="btn btn-primary" onclick="window.location.href='pages/voyager/dashboard.html'">
+                        Book Appointment
+                    </button>
+                </div>
+            `;
+        }
+
+        function showFitnessServices(container) {
+            const services = DemoDataService.getFitnessServices();
+            container.innerHTML = `
+                <div class="brochure-header">
+                    <div class="brochure-icon">💪</div>
+                    <h2>Fitness Center</h2>
+                    <p>State-of-the-art equipment & training</p>
+                </div>
+                <div class="brochure-grid">
+                    ${services.map(service => `
+                        <div class="brochure-card">
+                            <div class="brochure-image">${service.icon}</div>
+                            <div class="brochure-details">
+                                <h3>${service.name}</h3>
+                                <p class="brochure-desc">${service.description}</p>
+                                <div class="brochure-meta">
+                                    <span>⏱️ ${service.duration}</span>
+                                    <span>${service.category}</span>
+                                </div>
+                                <div class="brochure-footer">
+                                    <span class="brochure-price">₹${service.price}</span>
+                                    <span class="badge">Open</span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="brochure-action">
+                    <button class="btn btn-primary" onclick="window.location.href='pages/voyager/dashboard.html'">
+                        Reserve Now
+                    </button>
+                </div>
+            `;
+        }
+
+        function showPartyHalls(container) {
+            const halls = DemoDataService.getPartyHalls();
+            container.innerHTML = `
+                <div class="brochure-header">
+                    <div class="brochure-icon">🎉</div>
+                    <h2>Party Halls & Venues</h2>
+                    <p>Elegant spaces for your special events</p>
+                </div>
+                <div class="brochure-list">
+                    ${halls.map(hall => `
+                        <div class="brochure-venue-card">
+                            <div class="venue-icon">${hall.icon}</div>
+                            <div class="venue-details">
+                                <h3>${hall.name}</h3>
+                                <p class="venue-desc">${hall.description}</p>
+                                <div class="venue-specs">
+                                    <div class="spec">
+                                        <strong>Capacity:</strong> ${hall.capacity} guests
+                                    </div>
+                                    <div class="spec">
+                                        <strong>Rate:</strong> ₹${hall.pricePerHour}/hour
+                                    </div>
+                                </div>
+                                <div class="venue-amenities">
+                                    <strong>Amenities:</strong>
+                                    ${hall.amenities.slice(0, 4).map(amenity => `<span class="amenity-badge">${amenity}</span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="brochure-action">
+                    <button class="btn btn-primary" onclick="window.location.href='pages/voyager/dashboard.html'">
+                        Book Venue
+                    </button>
+                </div>
+            `;
+        }
+
+        function showStationery(container) {
+            const items = DemoDataService.getStationeryItems();
+            container.innerHTML = `
+                <div class="brochure-header">
+                    <div class="brochure-icon">📝</div>
+                    <h2>Stationery & Gifts</h2>
+                    <p>Souvenirs and gifts for your loved ones</p>
+                </div>
+                <div class="brochure-grid">
+                    ${items.map(item => `
+                        <div class="brochure-card">
+                            <div class="brochure-image">${item.icon}</div>
+                            <div class="brochure-details">
+                                <h3>${item.name}</h3>
+                                <p class="brochure-desc">${item.description}</p>
+                                <div class="brochure-meta">
+                                    <span>${item.category}</span>
+                                    <span class="stock-badge ${item.stock > 10 ? 'in-stock' : 'low-stock'}">
+                                        ${item.stock > 10 ? 'In Stock' : 'Limited Stock'}
+                                    </span>
+                                </div>
+                                <div class="brochure-footer">
+                                    <span class="brochure-price">₹${item.price}</span>
+                                    <span class="badge">Available</span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="brochure-action">
+                    <button class="btn btn-primary" onclick="window.location.href='pages/voyager/dashboard.html'">
+                        Shop Now
+                    </button>
+                </div>
+            `;
+        }
+
+        // Close modal on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeServiceModal();
+        });
+    </script>
+
+    <style>
+        .service-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .service-modal.active {
+            opacity: 1;
+        }
+
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            position: relative;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 24px;
+            max-width: 1100px;
+            max-height: 90vh;
+            width: 95%;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            transform: translateY(50px);
+            transition: transform 0.3s ease;
+            padding: 0;
+        }
+
+        .service-modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .brochure-header {
+            text-align: center;
+            padding: 50px 40px 30px;
+            color: white;
+        }
+
+        .brochure-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        .brochure-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .brochure-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .brochure-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px 40px;
+        }
+
+        .brochure-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .brochure-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .brochure-image {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+        }
+
+        .brochure-details {
+            padding: 20px;
+        }
+
+        .brochure-details h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #1a202c;
+        }
+
+        .brochure-desc {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .brochure-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            color: #4a5568;
+        }
+
+        .brochure-rating {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+
+        .brochure-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .brochure-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .brochure-category {
+            font-size: 0.8rem;
+            padding: 5px 12px;
+            background: #edf2f7;
+            border-radius: 12px;
+            color: #4a5568;
+        }
+
+        .brochure-list {
+            padding: 20px 40px;
+        }
+
+        .brochure-movie-card,
+        .brochure-venue-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 25px;
+        }
+
+        .movie-poster {
+            font-size: 100px;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .movie-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            color: #1a202c;
+        }
+
+        .movie-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .movie-desc {
+            color: #718096;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .movie-showtimes {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .showtime-slots {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .showtime-badge {
+            display: inline-flex;
+            flex-direction: column;
+            padding: 10px 15px;
+            background: #667eea;
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .showtime-badge small {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            margin-top: 3px;
+        }
+
+        .showtime-badge.limited {
+            background: #f59e0b;
+        }
+
+        .venue-icon {
+            font-size: 80px;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .venue-details h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #1a202c;
+        }
+
+        .venue-desc {
+            color: #718096;
+            margin-bottom: 15px;
+        }
+
+        .venue-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .spec {
+            padding: 12px;
+            background: #f7fafc;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .spec strong {
+            color: #667eea;
+        }
+
+        .venue-amenities {
+            margin-top: 15px;
+        }
+
+        .amenity-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #e6fffa;
+            color: #00695c;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin: 5px;
+        }
+
+        .brochure-action {
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .brochure-action .btn {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            background: white;
+            color: #667eea;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .brochure-action .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            background: #f7fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #667eea;
+            color: white;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .stock-badge.in-stock {
+            background: #10b981;
+            color: white;
+        }
+
+        .stock-badge.low-stock {
+            background: #f59e0b;
+            color: white;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Scrollbar styling */
+        .modal-content::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .modal-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .brochure-grid {
+                grid-template-columns: 1fr;
+                padding: 15px 20px;
+            }
+
+            .brochure-header {
+                padding: 40px 20px 20px;
+            }
+
+            .brochure-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .brochure-list {
+                padding: 15px 20px;
+            }
+
+            .brochure-movie-card,
+            .brochure-venue-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .venue-specs {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

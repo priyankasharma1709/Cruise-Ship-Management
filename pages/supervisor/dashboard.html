@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supervisor Dashboard | Cruise Ship Management</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <span class="logo-icon">📦</span>
+                <span class="logo-text">Supervisor Portal</span>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-item active" data-section="overview">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Overview</span>
+            </a>
+            <a href="#pending" class="nav-item" data-section="pending">
+                <span class="nav-icon">⏳</span>
+                <span class="nav-text">Pending Orders</span>
+            </a>
+            <a href="#processing" class="nav-item" data-section="processing">
+                <span class="nav-icon">🔄</span>
+                <span class="nav-text">Processing</span>
+            </a>
+            <a href="#ready" class="nav-item" data-section="ready">
+                <span class="nav-icon">✅</span>
+                <span class="nav-text">Ready for Delivery</span>
+            </a>
+            <a href="#delivered" class="nav-item" data-section="delivered">
+                <span class="nav-icon">📦</span>
+                <span class="nav-text">Delivered</span>
+            </a>
+            <a href="#inventory" class="nav-item" data-section="inventory">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Inventory</span>
+            </a>
+            <a href="#reports" class="nav-item" data-section="reports">
+                <span class="nav-icon">📄</span>
+                <span class="nav-text">Reports</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <button class="btn-logout" id="logoutBtn">
+                <span>🚪</span>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Top Bar -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <h1 id="pageTitle">Supervisor Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search orders..." id="searchInput">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="header-notifications">
+                    <button class="notification-btn">
+                        <span>🔔</span>
+                        <span class="notification-badge">4</span>
+                    </button>
+                </div>
+                <div class="header-profile">
+                    <div class="profile-avatar" id="profileAvatar">SV</div>
+                    <div class="profile-info">
+                        <div class="profile-name" id="profileName">Supervisor</div>
+                        <div class="profile-role">Stationery Supervisor</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Overview Section -->
+            <section id="overview-section" class="content-section active">
+                <div class="welcome-card">
+                    <h2>Welcome, <span id="userName">Supervisor</span>! 📦</h2>
+                    <p>Manage stationery orders and coordinate delivery operations</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="pendingOrders">0</div>
+                            <div class="stat-label">Pending Orders</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔄</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="processingOrders">0</div>
+                            <div class="stat-label">Processing</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="readyOrders">0</div>
+                            <div class="stat-label">Ready for Delivery</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="deliveredToday">0</div>
+                            <div class="stat-label">Delivered Today</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="action-grid">
+                        <button class="action-card" data-section="pending">
+                            <span class="action-icon">⏳</span>
+                            <span class="action-text">View Pending</span>
+                        </button>
+                        <button class="action-card" data-section="processing">
+                            <span class="action-icon">🔄</span>
+                            <span class="action-text">Processing</span>
+                        </button>
+                        <button class="action-card" data-section="ready">
+                            <span class="action-icon">✅</span>
+                            <span class="action-text">Ready to Deliver</span>
+                        </button>
+                        <button class="action-card" data-section="inventory">
+                            <span class="action-icon">📋</span>
+                            <span class="action-text">Check Inventory</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Orders</h3>
+                    <div class="activity-list">
+                        <div class="activity-item" style="text-align: center; padding: 2rem;">
+                            <div class="activity-details">
+                                <div class="activity-title">Loading recent orders...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pending Orders Section -->
+            <section id="pending-section" class="content-section">
+                <div class="section-header">
+                    <h2>⏳ Pending Orders</h2>
+                    <button class="btn btn-primary" id="refreshBtn">🔄 Refresh</button>
+                </div>
+
+                <div class="orders-grid">
+                    <div style="text-align: center; padding: 2rem; width: 100%;">
+                        <p>Loading pending orders...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Processing Orders Section -->
+            <section id="processing-section" class="content-section">
+                <div class="section-header">
+                    <h2>🔄 Processing Orders</h2>
+                </div>
+
+                <div class="orders-grid">
+                    <div style="text-align: center; padding: 2rem; width: 100%;">
+                        <p>Loading processing orders...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ready for Delivery Section -->
+            <section id="ready-section" class="content-section">
+                <div class="section-header">
+                    <h2>✅ Ready for Delivery</h2>
+                </div>
+
+                <div class="dispatch-queue">
+                    <div style="text-align: center; padding: 2rem; width: 100%;">
+                        <p>Loading orders ready for delivery...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Delivered Orders Section -->
+            <section id="delivered-section" class="content-section">
+                <div class="section-header">
+                    <h2>📦 Delivered Orders</h2>
+                    <select class="form-control" style="width: auto;">
+                        <option>Today</option>
+                        <option>Yesterday</option>
+                        <option>Last 7 Days</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Amount</th>
+                                <th>Delivered At</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="deliveredOrdersTable">
+                            <tr>
+                                <td colspan="6" style="text-align: center;">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Inventory Section -->
+            <section id="inventory-section" class="content-section">
+                <div class="section-header">
+                    <h2>📋 Stationery Inventory</h2>
+                    <button class="btn btn-primary" id="addInventoryBtn">➕ Add Item</button>
+                </div>
+
+                <div class="category-tabs">
+                    <button class="tab-btn active" data-category="all">All Items</button>
+                    <button class="tab-btn" data-category="stationery">Stationery</button>
+                    <button class="tab-btn" data-category="gifts">Gifts</button>
+                    <button class="tab-btn" data-category="books">Books</button>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Item ID</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTable">
+                            <tr>
+                                <td colspan="7" style="text-align: center;">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports-section" class="content-section">
+                <h2>📄 Reports & Analytics</h2>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Order Statistics</h3>
+                        <div class="chart-placeholder">
+                            📊 Daily order trends
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Popular Items</h3>
+                        <div class="chart-placeholder">
+                            ⭐ Most ordered items
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Delivery Performance</h3>
+                        <div class="chart-placeholder">
+                            🚚 Average delivery time
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Inventory Status</h3>
+                        <div class="chart-placeholder">
+                            📦 Stock levels overview
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <div class="report-icon">📊</div>
+                        <h4>Daily Summary</h4>
+                        <p>Today's orders summary</p>
+                        <button class="btn btn-sm btn-primary">Generate</button>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-icon">📅</div>
+                        <h4>Weekly Report</h4>
+                        <p>Last 7 days analysis</p>
+                        <button class="btn btn-sm btn-primary">Generate</button>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-icon">📈</div>
+                        <h4>Inventory Report</h4>
+                        <p>Stock levels and reorder</p>
+                        <button class="btn btn-sm btn-primary">Generate</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="../../js/firebase-config.js"></script>
+    <script src="../../js/firebase-service.js"></script>
+    <script>
+        // Show page after DOM loads
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => document.body.classList.add('loaded'), 100);
+        });
+        
+        // Navigation
+        document.querySelectorAll('.nav-item, .action-card').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = this.dataset.section;
+                
+                // Update active nav item
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                document.querySelector(`.nav-item[data-section="${section}"]`)?.classList.add('active');
+                
+                // Show selected section
+                document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+                document.getElementById(`${section}-section`).classList.add('active');
+                
+                // Update page title
+                const titles = {
+                    overview: 'Supervisor Dashboard',
+                    pending: 'Pending Orders',
+                    processing: 'Processing Orders',
+                    ready: 'Ready for Delivery',
+                    delivered: 'Delivered Orders',
+                    inventory: 'Stationery Inventory',
+                    reports: 'Reports & Analytics'
+                };
+                document.getElementById('pageTitle').textContent = titles[section] || 'Supervisor Dashboard';
+            });
+        });
+
+        // Menu toggle
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            document.querySelector('.dashboard-sidebar').classList.toggle('collapsed');
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to logout?')) {
+                firebase.auth().signOut().then(() => {
+                    window.location.href = 'login.html';
+                });
+            }
+        });
+
+        // Check authentication and load data
+        firebase.auth().onAuthStateChanged((user) => {
+            if (!user) {
+                window.location.href = 'login.html';
+            } else {
+                document.getElementById('profileName').textContent = user.displayName || 'Supervisor';
+                document.getElementById('userName').textContent = user.displayName || 'Supervisor';
+                loadStationeryOrders();
+            }
+        });
+        
+        // Load real stationery orders
+        function loadStationeryOrders() {
+            const db = firebase.firestore();
+            
+            db.collection('orders')
+                .where('type', '==', 'stationery')
+                .orderBy('createdAt', 'desc')
+                .get()
+                .then(snapshot => {
+                    const pendingContainer = document.querySelector('#pending-section .orders-grid');
+                    const processingContainer = document.querySelector('#processing-section .orders-grid');
+                    const readyContainer = document.querySelector('#ready-section .orders-grid');
+                    const deliveredContainer = document.querySelector('#delivered-section .orders-grid');
+                    
+                    if (pendingContainer) pendingContainer.innerHTML = '';
+                    if (processingContainer) processingContainer.innerHTML = '';
+                    if (readyContainer) readyContainer.innerHTML = '';
+                    if (deliveredContainer) deliveredContainer.innerHTML = '';
+                    
+                    let pendingCount = 0, processingCount = 0, readyCount = 0, deliveredCount = 0;
+                    
+                    snapshot.forEach(doc => {
+                        const order = doc.data();
+                        const card = createStationeryOrderCard(doc.id, order);
+                        
+                        if (order.status === 'pending') {
+                            if (pendingContainer) pendingContainer.appendChild(card);
+                            pendingCount++;
+                        } else if (order.status === 'processing') {
+                            if (processingContainer) processingContainer.appendChild(card);
+                            processingCount++;
+                        } else if (order.status === 'ready') {
+                            if (readyContainer) readyContainer.appendChild(card);
+                            readyCount++;
+                        } else if (order.status === 'delivered') {
+                            if (deliveredContainer) deliveredContainer.appendChild(card);
+                            deliveredCount++;
+                        }
+                    });
+                    
+                    // Update stats
+                    if (document.getElementById('pendingOrders')) document.getElementById('pendingOrders').textContent = pendingCount;
+                    if (document.getElementById('processingOrders')) document.getElementById('processingOrders').textContent = processingCount;
+                    if (document.getElementById('readyOrders')) document.getElementById('readyOrders').textContent = readyCount;
+                    if (document.getElementById('deliveredOrders')) document.getElementById('deliveredOrders').textContent = deliveredCount;
+                    
+                    if (pendingContainer && pendingCount === 0) pendingContainer.innerHTML = '<p style="text-align: center;">No pending orders</p>';
+                    if (processingContainer && processingCount === 0) processingContainer.innerHTML = '<p style="text-align: center;">No orders in progress</p>';
+                    if (readyContainer && readyCount === 0) readyContainer.innerHTML = '<p style="text-align: center;">No orders ready</p>';
+                    if (deliveredContainer && deliveredCount === 0) deliveredContainer.innerHTML = '<p style="text-align: center;">No delivered orders</p>';
+                });
+        }
+        
+        function createStationeryOrderCard(orderId, order) {
+            const card = document.createElement('div');
+            card.className = 'order-card';
+            
+            const orderDate = order.createdAt ? new Date(order.createdAt.toDate()).toLocaleString() : 'N/A';
+            const itemsList = order.items ? order.items.map(item => `${item.quantity}x ${item.name}`).join('<br>') : 'No items';
+            
+            let actionButton = '';
+            if (order.status === 'pending') {
+                actionButton = `<button class="btn btn-primary" onclick="updateStationeryOrderStatus('${orderId}', 'processing')">Start Processing</button>`;
+            } else if (order.status === 'processing') {
+                actionButton = `<button class="btn btn-primary" onclick="updateStationeryOrderStatus('${orderId}', 'ready')">Mark Ready</button>`;
+            } else if (order.status === 'ready') {
+                actionButton = `<button class="btn btn-primary" onclick="updateStationeryOrderStatus('${orderId}', 'delivered')">Dispatch</button>`;
+            }
+            
+            card.innerHTML = `
+                <div class="order-header">
+                    <div class="order-id">#${orderId.substr(0, 8).toUpperCase()}</div>
+                    <div class="order-time">${orderDate}</div>
+                </div>
+                <div class="order-customer">
+                    <p><strong>Customer:</strong> ${order.userEmail || 'N/A'}</p>
+                </div>
+                <div class="order-items">
+                    ${itemsList}
+                </div>
+                <div class="order-footer">
+                    <div class="order-total">₹${parseFloat(order.total || 0).toFixed(2)}</div>
+                    ${actionButton}
+                </div>
+            `;
+            
+            return card;
+        }
+        
+        function updateStationeryOrderStatus(orderId, newStatus) {
+            const db = firebase.firestore();
+            
+            db.collection('orders').doc(orderId).update({
+                status: newStatus,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            })
+            .then(() => {
+                alert('Order status updated!');
+                loadStationeryOrders();
+            })
+            .catch(error => {
+                console.error('Error updating order:', error);
+                alert('Error updating order status');
+            });
+        }
+    </script>
+</body>
+</html>

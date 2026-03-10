@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voyager Login | Cruise Ship Management</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Override to prevent blinking */
+        .auth-page {
+            opacity: 1 !important;
+        }
+        .auth-page::before {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="auth-page loaded">
+    <div class="auth-container">
+        <div class="auth-visual">
+            <div class="auth-overlay"></div>
+            <div class="auth-content">
+                <h1>Welcome Back, Voyager!</h1>
+                <p>Access your personalized cruise experience and manage all your bookings and orders.</p>
+                <div class="auth-features">
+                    <div class="auth-feature">
+                        <span>🍽️</span>
+                        <p>Order Catering</p>
+                    </div>
+                    <div class="auth-feature">
+                        <span>🎬</span>
+                        <p>Book Tickets</p>
+                    </div>
+                    <div class="auth-feature">
+                        <span>💪</span>
+                        <p>Reserve Facilities</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="auth-form-container">
+            <div class="auth-header">
+                <a href="../../index.html" class="auth-back">← Back to Home</a>
+                <h2>Voyager Login</h2>
+                <p>Enter your credentials to access your account</p>
+            </div>
+            
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        class="form-control" 
+                        placeholder="voyager@example.com" 
+                        required
+                        autocomplete="email"
+                    >
+                    <span class="form-error" id="emailError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            class="form-control" 
+                            placeholder="Enter your password" 
+                            required
+                            autocomplete="current-password"
+                        >
+                        <button type="button" class="password-toggle" id="togglePassword">
+                            <span class="eye-icon">👁️</span>
+                        </button>
+                    </div>
+                    <span class="form-error" id="passwordError"></span>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="remember">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="forgot-password.html" class="link-primary">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full btn-auth" id="loginBtn">
+                    <span id="btnText">Sign In</span>
+                    <span id="btnLoader" class="btn-loader" style="display: none;">
+                        <span class="loader-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </span>
+                    </span>
+                </button>
+                
+                <div class="form-divider">
+                    <span>OR</span>
+                </div>
+                
+                <button type="button" class="btn btn-outline btn-full" id="googleSignIn">
+                    <svg width="18" height="18" viewBox="0 0 18 18">
+                        <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/>
+                        <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/>
+                        <path fill="#FBBC05" d="M3.964 10.71c-.18-.54-.282-1.117-.282-1.71s.102-1.17.282-1.71V4.958H.957C.347 6.173 0 7.548 0 9s.348 2.827.957 4.042l3.007-2.332z"/>
+                        <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/>
+                    </svg>
+                    Continue with Google
+                </button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="register.html" class="link-primary">Sign Up</a></p>
+            </div>
+            
+            <div class="demo-credentials">
+                <p><strong>Demo Credentials:</strong></p>
+                <p>Email: demo@voyager.com | Password: demo123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <!-- Firebase Config -->
+    <script src="../../js/firebase-config.js"></script>
+    
+    <!-- Voyager Auth Script (handles both email and Google login) -->
+    <script src="../../js/voyager-auth.js"></script>
+    
+    <script>
+        // Google Sign-In functionality (merged with voyager-auth.js to prevent conflicts)
+        // This handles the inline Google Sign-In button
+        document.getElementById('googleSignIn').addEventListener('click', async () => {
+            try {
+                const provider = new firebase.auth.GoogleAuthProvider();
+                provider.addScope('profile');
+                provider.addScope('email');
+                
+                const result = await firebase.auth().signInWithPopup(provider);
+                const user = result.user;
+                
+                console.log('✅ Google Sign-In successful:', user.email);
+                
+                // Check if user exists and has voyager role
+                const userDoc = await firebase.firestore()
+                    .collection('users')
+                    .doc(user.uid)
+                    .get();
+                
+                if (userDoc.exists && userDoc.data().role === 'voyager') {
+                    // Update last login
+                    await firebase.firestore()
+                        .collection('users')
+                        .doc(user.uid)
+                        .update({
+                            lastLogin: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+                    
+                    // Redirect to dashboard
+                    window.location.href = 'dashboard.html';
+                } else if (!userDoc.exists) {
+                    // New user - create voyager account
+                    await firebase.firestore()
+                        .collection('users')
+                        .doc(user.uid)
+                        .set({
+                            uid: user.uid,
+                            email: user.email,
+                            fullName: user.displayName || 'Voyager',
+                            displayName: user.displayName || 'Voyager',
+                            photoURL: user.photoURL,
+                            role: 'voyager',
+                            provider: 'google',
+                            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                            lastLogin: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+                    
+                    alert('✅ Account created successfully!');
+                    window.location.href = 'dashboard.html';
+                } else {
+                    // User exists but not a voyager
+                    await firebase.auth().signOut();
+                    alert('Access denied. This login is for voyagers only.');
+                }
+                
+            } catch (error) {
+                console.error('Google Sign-In error:', error);
+                
+                if (error.code === 'auth/popup-closed-by-user') {
+                    alert('Sign-in cancelled. Please try again.');
+                } else if (error.code === 'auth/popup-blocked') {
+                    alert('Pop-up blocked! Please allow pop-ups for this site in your browser settings.');
+                } else if (error.code === 'auth/cancelled-popup-request') {
+                    // User cancelled - do nothing
+                } else {
+                    alert('Error signing in with Google: ' + error.message);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

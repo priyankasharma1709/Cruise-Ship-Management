@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Diagnostics | Cruise Ship Management</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #0066cc 0%, #00d4ff 100%);
+            min-height: 100vh;
+        }
+        .diagnostics-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+        h1 {
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .status-item {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #ccc;
+            background: #f8f9fa;
+        }
+        .status-item.success {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+        .status-item.error {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+        .status-item.warning {
+            border-left-color: #ffc107;
+            background: #fff3cd;
+        }
+        .status-item h3 {
+            margin: 0 0 5px 0;
+            font-size: 16px;
+        }
+        .status-item p {
+            margin: 0;
+            font-size: 14px;
+            color: #333;
+        }
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: #0066cc;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #0052a3;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        #testResults {
+            margin-top: 20px;
+        }
+        .section {
+            margin: 30px 0;
+        }
+        .icon {
+            font-size: 20px;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="diagnostics-container">
+        <h1>🔧 Firebase Diagnostics</h1>
+        <p class="subtitle">Check your Firebase configuration and connection status</p>
+
+        <div class="section">
+            <h2>🔍 Current Status</h2>
+            <div id="statusContainer"></div>
+        </div>
+
+        <div class="section">
+            <h2>🧪 Run Tests</h2>
+            <button class="btn btn-primary" onclick="runAllTests()">Run All Tests</button>
+            <button class="btn btn-success" onclick="testFirebaseConnection()">Test Firebase Connection</button>
+            <button class="btn btn-success" onclick="testGoogleAuth()">Test Google Auth</button>
+            <button class="btn btn-danger" onclick="clearLogs()">Clear Logs</button>
+            
+            <div id="testResults"></div>
+        </div>
+
+        <div class="section">
+            <h2>📊 Configuration Details</h2>
+            <div id="configDetails"></div>
+        </div>
+
+        <div class="section">
+            <h2>📝 Recent Logs</h2>
+            <div id="logsContainer"></div>
+        </div>
+
+        <div class="section">
+            <a href="login.html" class="btn btn-primary">← Back to Login</a>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <!-- Firebase Config -->
+    <script src="../../js/firebase-config.js"></script>
+
+    <script>
+        // Status display
+        function addStatus(title, message, type = 'info') {
+            const container = document.getElementById('statusContainer');
+            const div = document.createElement('div');
+            div.className = `status-item ${type}`;
+            div.innerHTML = `
+                <h3>${getIcon(type)} ${title}</h3>
+                <p>${message}</p>
+            `;
+            container.appendChild(div);
+        }
+
+        function getIcon(type) {
+            const icons = {
+                success: '✅',
+                error: '❌',
+                warning: '⚠️',
+                info: 'ℹ️'
+            };
+            return icons[type] || 'ℹ️';
+        }
+
+        // Check Firebase status
+        function checkFirebaseStatus() {
+            const container = document.getElementById('statusContainer');
+            container.innerHTML = '';
+
+            // Check if Firebase SDK is loaded
+            if (typeof firebase === 'undefined') {
+                addStatus('Firebase SDK', 'Not loaded - check CDN scripts', 'error');
+                return;
+            }
+            addStatus('Firebase SDK', 'Loaded successfully (v' + firebase.SDK_VERSION + ')', 'success');
+
+            // Check if Firebase is initialized
+            if (!firebase.apps || firebase.apps.length === 0) {
+                addStatus('Firebase App', 'Not initialized - check firebase-config.js', 'error');
+                return;
+            }
+            addStatus('Firebase App', 'Initialized successfully', 'success');
+
+            // Check Auth
+            if (firebase.auth) {
+                addStatus('Firebase Auth', 'Available and ready', 'success');
+            } else {
+                addStatus('Firebase Auth', 'Not available', 'error');
+            }
+
+            // Check Firestore
+            if (firebase.firestore) {
+                addStatus('Firestore', 'Available and ready', 'success');
+            } else {
+                addStatus('Firestore', 'Not available', 'error');
+            }
+
+            // Check current user
+            firebase.auth().onAuthStateChanged((user) => {
+                if (user) {
+                    addStatus('Auth Status', `Signed in as: ${user.email}`, 'success');
+                } else {
+                    addStatus('Auth Status', 'Not signed in', 'warning');
+                }
+            });
+        }
+
+        // Show config details
+        function showConfigDetails() {
+            const container = document.getElementById('configDetails');
+            if (typeof firebaseConfig === 'undefined') {
+                container.innerHTML = '<div class="status-item error">Config not found</div>';
+                return;
+            }
+
+            const safeConfig = {
+                projectId: firebaseConfig.projectId,
+                authDomain: firebaseConfig.authDomain,
+                messagingSenderId: firebaseConfig.messagingSenderId,
+                apiKey: firebaseConfig.apiKey.substring(0, 10) + '...'
+            };
+
+            container.innerHTML = `<div class="code-block">${JSON.stringify(safeConfig, null, 2)}</div>`;
+        }
+
+        // Test Firebase connection
+        async function testFirebaseConnection() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<div class="status-item info">Testing connection...</div>';
+
+            try {
+                if (!firebase.apps || firebase.apps.length === 0) {
+                    throw new Error('Firebase not initialized');
+                }
+
+                // Try to read from Firestore
+                const db = firebase.firestore();
+                await db.collection('test').limit(1).get();
+                
+                results.innerHTML = '<div class="status-item success">✅ Firebase connection successful!</div>';
+            } catch (error) {
+                results.innerHTML = `<div class="status-item error">❌ Connection failed: ${error.message}<br><br>
+                <strong>Solution:</strong> Make sure Firestore is enabled in Firebase Console</div>`;
+            }
+        }
+
+        // Test Google Auth
+        async function testGoogleAuth() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<div class="status-item info">Testing Google Auth...</div>';
+
+            try {
+                if (!firebase.auth) {
+                    throw new Error('Firebase Auth not available');
+                }
+
+                const provider = new firebase.auth.GoogleAuthProvider();
+                await firebase.auth().signInWithPopup(provider);
+                
+                results.innerHTML = '<div class="status-item success">✅ Google Sign-In successful!</div>';
+            } catch (error) {
+                let solution = '';
+                
+                if (error.code === 'auth/operation-not-allowed') {
+                    solution = 'Enable Google Sign-In in Firebase Console → Authentication → Sign-in method';
+                } else if (error.code === 'auth/unauthorized-domain') {
+                    solution = 'Add this domain in Firebase Console → Authentication → Settings → Authorized domains';
+                } else if (error.code === 'auth/popup-closed-by-user') {
+                    solution = 'Popup was closed. Try again.';
+                }
+
+                results.innerHTML = `<div class="status-item error">
+                    ❌ Google Auth failed<br><br>
+                    <strong>Error:</strong> ${error.message}<br>
+                    <strong>Code:</strong> ${error.code}<br><br>
+                    <strong>Solution:</strong> ${solution}
+                </div>`;
+                
+                console.error('Google Auth Error:', error);
+            }
+        }
+
+        // Run all tests
+        async function runAllTests() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<div class="status-item info">Running all tests...</div>';
+            
+            checkFirebaseStatus();
+            await testFirebaseConnection();
+        }
+
+        // Show recent logs
+        function showLogs() {
+            const container = document.getElementById('logsContainer');
+            const logs = JSON.parse(localStorage.getItem('voyager_logs') || '[]');
+            
+            if (logs.length === 0) {
+                container.innerHTML = '<div class="status-item info">No logs yet</div>';
+                return;
+            }
+
+            const recentLogs = logs.slice(-10).reverse();
+            container.innerHTML = recentLogs.map(log => `
+                <div class="status-item">
+                    <h3>${log.action}</h3>
+                    <p><small>${log.timestamp}</small></p>
+                    <div class="code-block">${JSON.stringify(log.details, null, 2)}</div>
+                </div>
+            `).join('');
+        }
+
+        // Clear logs
+        function clearLogs() {
+            localStorage.removeItem('voyager_logs');
+            document.getElementById('logsContainer').innerHTML = '<div class="status-item success">Logs cleared</div>';
+        }
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                checkFirebaseStatus();
+                showConfigDetails();
+                showLogs();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

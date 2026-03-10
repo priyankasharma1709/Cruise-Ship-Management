@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voyager Dashboard | Cruise Ship Management</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Override to prevent blinking */
+        body.dashboard-body {
+            opacity: 1 !important;
+        }
+        body.dashboard-body::before {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="dashboard-body loaded">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <span class="logo-icon">⚓</span>
+                <span class="logo-text">CruiseShip</span>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-item active" data-section="overview">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Overview</span>
+            </a>
+            <a href="#catering" class="nav-item" data-section="catering">
+                <span class="nav-icon">🍽️</span>
+                <span class="nav-text">Catering</span>
+            </a>
+            <a href="#stationery" class="nav-item" data-section="stationery">
+                <span class="nav-icon">📝</span>
+                <span class="nav-text">Stationery</span>
+            </a>
+            <a href="#movie" class="nav-item" data-section="movie">
+                <span class="nav-icon">🎬</span>
+                <span class="nav-text">Movie Tickets</span>
+            </a>
+            <a href="#beauty" class="nav-item" data-section="beauty">
+                <span class="nav-icon">💅</span>
+                <span class="nav-text">Beauty Salon</span>
+            </a>
+            <a href="#fitness" class="nav-item" data-section="fitness">
+                <span class="nav-icon">💪</span>
+                <span class="nav-text">Fitness Center</span>
+            </a>
+            <a href="#party" class="nav-item" data-section="party">
+                <span class="nav-icon">🎉</span>
+                <span class="nav-text">Party Hall</span>
+            </a>
+            <a href="#orders" class="nav-item" data-section="orders">
+                <span class="nav-icon">📦</span>
+                <span class="nav-text">My Orders</span>
+            </a>
+            <a href="#bookings" class="nav-item" data-section="bookings">
+                <span class="nav-icon">📅</span>
+                <span class="nav-text">My Bookings</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <button class="btn-logout" id="logoutBtn">
+                <span>🚪</span>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Top Bar -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <h1 id="pageTitle">Dashboard Overview</h1>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search..." id="searchInput">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="header-notifications">
+                    <button class="notification-btn">
+                        <span>🔔</span>
+                        <span class="notification-badge">3</span>
+                    </button>
+                </div>
+                <div class="header-profile">
+                    <div class="profile-avatar" id="profileAvatar">DV</div>
+                    <div class="profile-info">
+                        <div class="profile-name" id="profileName">Demo Voyager</div>
+                        <div class="profile-role">Voyager</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Overview Section -->
+            <section id="overview-section" class="content-section active">
+                <div class="welcome-card">
+                    <h2>Welcome aboard, <span id="userName">Demo Voyager</span>! 🚢</h2>
+                    <p>Enjoy your cruise experience with our seamless services</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🍽️</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalOrders">0</div>
+                            <div class="stat-label">Total Orders</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalBookings">0</div>
+                            <div class="stat-label">Active Bookings</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalSpent">₹0</div>
+                            <div class="stat-label">Total Spent</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-info">
+                            <div class="stat-value">Member</div>
+                            <div class="stat-label">Status</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="action-grid">
+                        <a href="cruise-trips.html" class="action-card" style="text-decoration: none; color: inherit;">
+                            <span class="action-icon">🚢</span>
+                            <span class="action-text">Book Cruise</span>
+                        </a>
+                        <button class="action-card" data-section="catering">
+                            <span class="action-icon">🍽️</span>
+                            <span class="action-text">Order Food</span>
+                        </button>
+                        <button class="action-card" data-section="movie">
+                            <span class="action-icon">🎬</span>
+                            <span class="action-text">Book Movie</span>
+                        </button>
+                        <button class="action-card" data-section="fitness">
+                            <span class="action-icon">💪</span>
+                            <span class="action-text">Reserve Gym</span>
+                        </button>
+                        <button class="action-card" data-section="party">
+                            <span class="action-icon">🎉</span>
+                            <span class="action-text">Book Hall</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list" id="recentActivityList">
+                        <p style="text-align: center; color: #999;">No recent activity</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Catering Section -->
+            <section id="catering-section" class="content-section">
+                <h2>🍽️ Catering Services</h2>
+                <p class="section-description">Order delicious meals, snacks, and beverages delivered to your cabin</p>
+
+                <div class="category-tabs">
+                    <button class="tab-btn active" data-category="all">All Items</button>
+                    <button class="tab-btn" data-category="meals">Meals</button>
+                    <button class="tab-btn" data-category="snacks">Snacks</button>
+                    <button class="tab-btn" data-category="beverages">Beverages</button>
+                </div>
+
+                <div class="items-grid" id="cateringItems">
+                    <p style="text-align: center; padding: 2rem; color: #999;">Loading menu...</p>
+                </div>
+
+                <div class="cart-summary">
+                    <div class="cart-items" id="cartItems">
+                        <p>Your cart is empty</p>
+                    </div>
+                    <button class="btn btn-primary" id="checkoutBtn">Checkout</button>
+                </div>
+            </section>
+
+            <!-- Stationery Section -->
+            <section id="stationery-section" class="content-section">
+                <h2>📝 Stationery & Gifts</h2>
+                <p>Order gift items, chocolates, books, and more</p>
+                <div class="items-grid">
+                    <p style="text-align: center; padding: 2rem; color: #999;">Loading items...</p>
+                </div>
+            </section>
+
+            <section id="movie-section" class="content-section">
+                <h2>🎬 Movie Tickets</h2>
+                <p>Book tickets for our resort movie theater</p>
+                <div class="coming-soon">
+                    <span>🎞️</span>
+                    <p>Check available movies and showtimes</p>
+                </div>
+            </section>
+
+            <section id="orders-section" class="content-section">
+                <h2>📦 My Orders</h2>
+                <div class="orders-list">
+                    <p style="text-align: center; padding: 2rem; color: #999;">No orders yet. Start shopping!</p>
+                </div>
+            </section>
+
+            <!-- Beauty Salon Section -->
+            <section id="beauty-section" class="content-section">
+                <h2>💅 Beauty Salon</h2>
+                <p style="padding: 1rem;">Book your beauty and spa treatments here. Coming soon!</p>
+                <div class="bookings-grid" id="beautyBookingsGrid">
+                    <p>Loading beauty salon services...</p>
+                </div>
+            </section>
+
+            <!-- Fitness Center Section -->
+            <section id="fitness-section" class="content-section">
+                <h2>💪 Fitness Center</h2>
+                <p style="padding: 1rem;">Book fitness sessions and equipment here. Coming soon!</p>
+                <div class="bookings-grid" id="fitnessBookingsGrid">
+                    <p>Loading fitness center services...</p>
+                </div>
+            </section>
+
+            <!-- Party Hall Section -->
+            <section id="party-section" class="content-section">
+                <h2>🎉 Party Hall</h2>
+                <p style="padding: 1rem;">Book party hall for your special events. Coming soon!</p>
+                <div class="bookings-grid" id="partyBookingsGrid">
+                    <p>Loading party hall slots...</p>
+                </div>
+            </section>
+
+            <!-- My Bookings Section -->
+            <section id="bookings-section" class="content-section">
+                <h2>📅 My Bookings</h2>
+                <div class="bookings-container" id="myBookingsContainer">
+                    <p>Loading your bookings...</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Shopping Cart</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="cartModalItems"></div>
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">₹0.00</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline">Continue Shopping</button>
+                <button class="btn btn-primary">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="../../js/firebase-config.js"></script>
+    <script src="../../js/firebase-service.js"></script>
+    <script src="../../js/demo-data.js"></script>
+    
+    <!-- DEMO DATA INITIALIZER - QUICK FIX -->
+    <script>
+    // Initialize demo data immediately if not present
+    (function() {
+        console.log('[Cruise Ship] Initializing demo data...');
+        
+        // Check if demo data exists, if not, load it
+        if (!localStorage.getItem('cruise_demo_initialized')) {
+            console.log('[Cruise Ship] First time setup - Loading all demo data...');
+            
+            // Load all demo data
+            localStorage.setItem('cruise_catering_menu', JSON.stringify(DemoDataService.getCateringMenu()));
+            localStorage.setItem('cruise_stationery_items', JSON.stringify(DemoDataService.getStationeryItems()));
+            localStorage.setItem('cruise_movie_schedules', JSON.stringify(DemoDataService.getMovieSchedules()));
+            localStorage.setItem('cruise_beauty_services', JSON.stringify(DemoDataService.getBeautyServices()));
+            localStorage.setItem('cruise_fitness_services', JSON.stringify(DemoDataService.getFitnessServices()));
+            localStorage.setItem('cruise_party_halls', JSON.stringify(DemoDataService.getPartyHalls()));
+            
+            // Mark as initialized
+            localStorage.setItem('cruise_demo_initialized', 'true');
+            console.log('✅ Demo data loaded successfully!');
+        } else {
+            console.log('✅ Demo data already initialized');
+        }
+        
+        // Override load functions to use demo data
+        window.loadCateringMenuDemo = function() {
+            const container = document.querySelector('#cateringItems');
+            if (!container) return;
+            
+            const items = JSON.parse(localStorage.getItem('cruise_catering_menu') || '[]');
+            container.innerHTML = '';
+            
+            if (items.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999;">No items available</p>';
+                return;
+            }
+            
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                card.innerHTML = `
+                    <div class="item-image" style="font-size: 3rem; padding: 20px;">${item.icon || '🍽️'}</div>
+                    <div class="item-details">
+                        <h4>${item.name}</h4>
+                        <p style="font-size: 0.85rem; color: #666;">${item.description || ''}</p>
+                        <div class="item-category" style="font-size: 0.75rem; color: #888; margin: 5px 0;">${item.category}</div>
+                        <div class="item-price" style="font-size: 1.25rem; font-weight: 700; color: #667eea; margin: 10px 0;">₹${item.price}</div>
+                        <div style="font-size: 0.75rem; color: #888;">⏱️ ${item.preparationTime}</div>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="alert('Added ${item.name} to cart!')">
+                        Add to Cart
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        };
+        
+        window.loadStationeryDemo = function() {
+            const container = document.querySelector('#stationeryItems');
+            if (!container) return;
+            
+            const items = JSON.parse(localStorage.getItem('cruise_stationery_items') || '[]');
+            container.innerHTML = '';
+            
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                card.innerHTML = `
+                    <div class="item-image" style="font-size: 3rem; padding: 20px;">${item.icon}</div>
+                    <div class="item-details">
+                        <h4>${item.name}</h4>
+                        <p style="font-size: 0.85rem; color: #666;">${item.description}</p>
+                        <div style="font-size: 0.75rem; color: #888; margin: 5px 0;">${item.category} • Stock: ${item.stock}</div>
+                        <div class="item-price" style="font-size: 1.25rem; font-weight: 700; color: #667eea; margin: 10px 0;">₹${item.price}</div>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="alert('Added ${item.name} to cart!')">
+                        Add to Cart
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        };
+        
+        window.loadMoviesDemo = function() {
+            const container = document.querySelector('#movieList');
+            if (!container) return;
+            
+            const movies = JSON.parse(localStorage.getItem('cruise_movie_schedules') || '[]');
+            container.innerHTML = '';
+            
+            movies.forEach(movie => {
+                const card = document.createElement('div');
+                card.className = 'booking-card';
+                card.style.cssText = 'background: white; border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);';
+                
+                let showtimesHTML = movie.showTimes.map(show => `
+                    <button class="btn btn-sm" style="margin: 5px; padding: 8px 16px;" 
+                            ${show.available < 5 ? 'style="background: #fef3c7; color: #92400e;"' : ''}
+                            onclick="alert('Booking ${movie.title} at ${show.time}\\nSeats available: ${show.available}\\nPrice: ₹${show.price}')">
+                        ${show.time} (₹${show.price}) - ${show.available} seats
+                    </button>
+                `).join('');
+                
+                card.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h3 style="margin-bottom: 8px;">${movie.icon} ${movie.title}</h3>
+                            <div style="font-size: 0.85rem; color: #666; margin-bottom: 12px;">
+                                ${movie.genre} • ${movie.duration} • ${movie.rating}
+                            </div>
+                            <p style="font-size: 0.9rem; color: #555; margin-bottom: 12px;">${movie.description}</p>
+                        </div>
+                    </div>
+                    <div style="margin-top: 16px;">
+                        <strong style="display: block; margin-bottom: 8px;">Showtimes for ${movie.date}:</strong>
+                        <div>${showtimesHTML}</div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        };
+        
+        window.loadBeautyDemo = function() {
+            const container = document.querySelector('#beautyList');
+            if (!container) return;
+            
+            const services = JSON.parse(localStorage.getItem('cruise_beauty_services') || '[]');
+            container.innerHTML = '';
+            
+            services.forEach(service => {
+                const card = document.createElement('div');
+                card.className = 'booking-card';
+                card.style.cssText = 'background: white; border-radius: 12px; padding: 20px; margin-bottom: 16px;';
+                card.innerHTML = `
+                    <div style="display: flex; justify-content: space-between;">
+                        <div>
+                            <h3>${service.icon} ${service.name}</h3>
+                            <p style="color: #666; margin: 8px 0;">${service.description}</p>
+                            <div style="font-size: 0.85rem; color: #888;">
+                                ⏱️ ${service.duration} • ${service.category}
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 1.5rem; font-weight: 700; color: #667eea;">₹${service.price}</div>
+                            <button class="btn btn-primary" style="margin-top: 10px;" onclick="alert('Booking ${service.name}')">Book Now</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        };
+        
+        window.loadFitnessDemo = function() {
+            const container = document.querySelector('#fitnessList');
+            if (!container) return;
+            
+            const services = JSON.parse(localStorage.getItem('cruise_fitness_services') || '[]');
+            container.innerHTML = '';
+            
+            services.forEach(service => {
+                const card = document.createElement('div');
+                card.className = 'booking-card';
+                card.style.cssText = 'background: white; border-radius: 12px; padding: 20px; margin-bottom: 16px;';
+                card.innerHTML = `
+                    <div style="display: flex; justify-content: space-between;">
+                        <div>
+                            <h3>${service.icon} ${service.name}</h3>
+                            <p style="color: #666; margin: 8px 0;">${service.description}</p>
+                            <div style="font-size: 0.85rem; color: #888;">
+                                ⏱️ ${service.duration} • ${service.category}
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 1.5rem; font-weight: 700; color: #667eea;">₹${service.price}</div>
+                            <button class="btn btn-primary" style="margin-top: 10px;" onclick="alert('Booking ${service.name}')">Book Now</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        };
+        
+        window.loadPartyHallsDemo = function() {
+            const container = document.querySelector('#partyHallsList');
+            if (!container) return;
+            
+            const halls = JSON.parse(localStorage.getItem('cruise_party_halls') || '[]');
+            container.innerHTML = '';
+            
+            halls.forEach(hall => {
+                const card = document.createElement('div');
+                card.className = 'booking-card';
+                card.style.cssText = 'background: white; border-radius: 12px; padding: 20px; margin-bottom: 16px;';
+                card.innerHTML = `
+                    <div>
+                        <h3>${hall.icon} ${hall.name}</h3>
+                        <p style="color: #666; margin: 8px 0;">${hall.description}</p>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0;">
+                            <div><strong>Capacity:</strong> ${hall.capacity} guests</div>
+                            <div><strong>Price:</strong> ₹${hall.pricePerHour}/hour</div>
+                        </div>
+                        <div style="margin: 12px 0;">
+                            <strong>Amenities:</strong> ${hall.amenities.join(', ')}
+                        </div>
+                        <button class="btn btn-primary" onclick="alert('Booking ${hall.name}')">Book Now</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        };
+        
+        window.loadUserOrdersDemo = function() {
+            const container = document.querySelector('#ordersTableBody');
+            if (!container) return;
+            
+            const orders = DemoDataService.getUserOrders('demo_user_001');
+            container.innerHTML = '';
+            
+            orders.forEach(order => {
+                const statusClass = order.status === 'delivered' ? 'badge-success' : 
+                                  order.status === 'preparing' ? 'badge-warning' : 'badge-info';
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                     <td>${order.id}</td>
+                    <td>${order.items.map(item => `${item.name} x${item.quantity}`).join(', ')}</td>
+                    <td>₹${order.total}</td>
+                    <td>${DemoDataService.formatDate(order.orderDate)}</td>
+                    <td><span class="badge ${statusClass}">${order.status}</span></td>
+                `;
+                container.appendChild(row);
+            });
+        };
+        
+        window.loadUserBookingsDemo = function() {
+            const container = document.querySelector('#bookingsTableBody');
+            if (!container) return;
+            
+            const bookings = DemoDataService.getUserBookings('demo_user_001');
+            container.innerHTML = '';
+            
+            bookings.forEach(booking => {
+                const statusClass = booking.status === 'confirmed' ? 'badge-success' : 
+                                  booking.status === 'pending' ? 'badge-warning' : 'badge-danger';
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${booking.id}</td>
+                    <td>${booking.service}</td>
+                    <td>${booking.details}</td>
+                    <td>${booking.date}</td>
+                    <td><span class="badge ${statusClass}">${booking.status}</span></td>
+                    <td>₹${booking.amount}</td>
+                `;
+                container.appendChild(row);
+            });
+        };
+        
+        // Update stats with demo data
+        window.updateStatsDemo = function() {
+            const orders = DemoDataService.getUserOrders('demo_user_001');
+            const bookings = DemoDataService.getUserBookings('demo_user_001');
+            
+            document.getElementById('totalOrders').textContent = orders.length;
+            document.getElementById('totalBookings').textContent = bookings.length;
+            
+            const totalSpent = orders.reduce((sum, order) => sum + order.total, 0) +
+                             bookings.reduce((sum, booking) => sum + booking.amount, 0);
+            document.getElementById('totalSpent').textContent = `₹${totalSpent}`;
+        };
+        
+        console.log('[Cruise Ship] Demo functions ready!');
+    })();
+    </script>
+    
+    <script src="../../js/voyager-dashboard.js"></script>
+    
+    <!-- LOAD DEMO DATA ON PAGE LOAD -->
+    <script>
+    window.addEventListener('load', function() {
+        console.log('[Cruise Ship] Loading demo data into UI...');
+        
+        setTimeout(() => {
+            if (typeof loadCateringMenuDemo === 'function') {
+                console.log('Loading catering menu...');
+                loadCateringMenuDemo();
+            }
+            if (typeof loadStationeryDemo === 'function') {
+                console.log('Loading stationery items...');
+                loadStationeryDemo();
+            }
+            if (typeof loadMoviesDemo === 'function') {
+                console.log('Loading movies...');
+                loadMoviesDemo();
+            }
+            if (typeof loadBeautyDemo === 'function') {
+                console.log('Loading beauty services...');
+                loadBeautyDemo();
+            }
+            if (typeof loadFitnessDemo === 'function') {
+                console.log('Loading fitness services...');
+                loadFitnessDemo();
+            }
+            if (typeof loadPartyHallsDemo === 'function') {
+                console.log('Loading party halls...');
+                loadPartyHallsDemo();
+            }
+            if (typeof loadUserOrdersDemo === 'function') {
+                console.log('Loading user orders...');
+                loadUserOrdersDemo();
+            }
+            if (typeof loadUserBookingsDemo === 'function') {
+                console.log('Loading user bookings...');
+                loadUserBookingsDemo();
+            }
+            if (typeof updateStatsDemo === 'function') {
+                console.log('Updating stats...');
+                updateStatsDemo();
+            }
+            console.log('✅ All demo data loaded!');
+        }, 500);
+    });
+    </script>
+</body>
+</html>

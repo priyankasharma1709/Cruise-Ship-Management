@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Cruise Trips | Cruise Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .trips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 24px;
+        }
+
+        .trip-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .trip-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .trip-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .trip-content {
+            padding: 24px;
+        }
+
+        .trip-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 8px;
+        }
+
+        .trip-destination {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .trip-info {
+            margin: 16px 0;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: #4b5563;
+        }
+
+        .info-icon {
+            font-size: 1.2rem;
+            width: 24px;
+        }
+
+        .trip-pricing {
+            background: #f9fafb;
+            padding: 16px;
+            border-radius: 12px;
+            margin: 16px 0;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .price-value {
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .trip-availability {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            margin: 16px 0;
+        }
+
+        .availability-low {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .availability-full {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .btn-book {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-book:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-book:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Booking Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            margin-bottom: 24px;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .booking-summary {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .summary-total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #667eea;
+            padding-top: 12px;
+            border-top: 2px solid #e5e7eb;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel {
+            width: 100%;
+            padding: 12px;
+            background: #e5e7eb;
+            color: #4b5563;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        /* My Bookings */
+        .booking-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 16px;
+        }
+
+        .booking-status {
+            padding: 6px 16px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-confirmed { background: #d1fae5; color: #065f46; }
+        .status-pending { background: #fef3c7; color: #92400e; }
+        .status-cancelled { background: #fee2e2; color: #991b1b; }
+
+        .empty-state {
+            background: white;
+            border-radius: 16px;
+            padding: 60px 20px;
+            text-align: center;
+            color: #6b7280;
+        }
+
+        .empty-icon {
+            font-size: 5rem;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚢 Book Your Dream Cruise</h1>
+            <p>Discover amazing destinations and book your next adventure</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('available')">Available Trips</button>
+            <button class="tab" onclick="switchTab('mybookings')">My Bookings</button>
+        </div>
+
+        <!-- Available Trips Tab -->
+        <div id="available-tab" class="tab-content active">
+            <div id="tripsGrid" class="trips-grid">
+                <!-- Trips will be loaded here -->
+            </div>
+            <div id="emptyTrips" class="empty-state" style="display: none;">
+                <div class="empty-icon">🚢</div>
+                <h3>No trips available at the moment</h3>
+                <p>Check back later for new cruise adventures!</p>
+            </div>
+        </div>
+
+        <!-- My Bookings Tab -->
+        <div id="mybookings-tab" class="tab-content">
+            <div id="bookingsContainer">
+                <!-- Bookings will be loaded here -->
+            </div>
+            <div id="emptyBookings" class="empty-state" style="display: none;">
+                <div class="empty-icon">📋</div>
+                <h3>No bookings yet</h3>
+                <p>Start your adventure by booking a cruise trip!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTripName">Book Cruise Trip</h2>
+                <p id="modalTripDestination" style="color: #667eea; font-weight: 600;"></p>
+            </div>
+
+            <form id="bookingForm" onsubmit="handleBookingSubmit(event)">
+                <input type="hidden" id="bookingTripId">
+
+                <div class="form-group">
+                    <label class="form-label">Full Name *</label>
+                    <input type="text" id="bookingName" class="form-input" 
+                           placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email *</label>
+                    <input type="email" id="bookingEmail" class="form-input" 
+                           placeholder="your.email@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Phone Number *</label>
+                    <input type="tel" id="bookingPhone" class="form-input" 
+                           placeholder="+1 234 567 8900" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Number of Passengers *</label>
+                    <input type="number" id="bookingPassengers" class="form-input" 
+                           min="1" max="10" value="1" oninput="calculateTotal()" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Cabin Type *</label>
+                    <select id="bookingCabinType" class="form-select" onchange="calculateTotal()" required>
+                        <option value="economy">Economy</option>
+                        <option value="deluxe">Deluxe</option>
+                        <option value="suite">Suite</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Special Requests (Optional)</label>
+                    <input type="text" id="bookingSpecialRequests" class="form-input" 
+                           placeholder="Any special requirements...">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Emergency Contact (Optional)</label>
+                    <input type="text" id="bookingEmergencyContact" class="form-input" 
+                           placeholder="Name and phone number">
+                </div>
+
+                <div class="booking-summary">
+                    <h3 style="margin-bottom: 16px;">Booking Summary</h3>
+                    <div class="summary-row">
+                        <span>Cabin Type:</span>
+                        <strong id="summaryCabinType">Economy</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Price per Person:</span>
+                        <strong id="summaryPricePerPerson">$0</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Number of Passengers:</span>
+                        <strong id="summaryPassengers">1</strong>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total Price:</span>
+                        <span id="summaryTotal">$0</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    Confirm Booking
+                </button>
+                <button type="button" class="btn-cancel" onclick="closeBookingModal()">
+                    Cancel
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../js/firebase-config.js"></script>
+    <script src="../../js/cruise-trips.js"></script>
+    <script>
+        let currentTrip = null;
+        let currentUser = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Initialize cruise trips manager
+            if (window.firebase && window.db) {
+                cruiseTripsManager.initialize(db, auth);
+            }
+
+            // Get current user
+            const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+            currentUser = userData;
+
+            await loadAvailableTrips();
+        });
+
+        // Switch between tabs
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+            event.target.classList.add('active');
+            document.getElementById(tab + '-tab').classList.add('active');
+
+            if (tab === 'mybookings') {
+                loadMyBookings();
+            }
+        }
+
+        // Load available trips
+        async function loadAvailableTrips() {
+            try {
+                const trips = await cruiseTripsManager.getAllTrips({ upcoming: true });
+                const tripsGrid = document.getElementById('tripsGrid');
+                const emptyTrips = document.getElementById('emptyTrips');
+
+                if (trips.length === 0) {
+                    tripsGrid.style.display = 'none';
+                    emptyTrips.style.display = 'block';
+                    return;
+                }
+
+                tripsGrid.style.display = 'grid';
+                emptyTrips.style.display = 'none';
+                tripsGrid.innerHTML = '';
+
+                trips.forEach(trip => {
+                    const card = createTripCard(trip);
+                    tripsGrid.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error('Error loading trips:', error);
+            }
+        }
+
+        // Create trip card
+        function createTripCard(trip) {
+            const card = document.createElement('div');
+            card.className = 'trip-card';
+
+            const availabilityPercent = (trip.bookedSeats / trip.totalCapacity * 100);
+            let availabilityClass = '';
+            let availabilityText = `${trip.availableSeats} seats available`;
+            
+            if (trip.availableSeats === 0) {
+                availabilityClass = 'availability-full';
+                availabilityText = 'Fully Booked';
+            } else if (availabilityPercent > 80) {
+                availabilityClass = 'availability-low';
+                availabilityText = `Only ${trip.availableSeats} seats left!`;
+            }
+
+            card.innerHTML = `
+                <div class="trip-image">🚢</div>
+                <div class="trip-content">
+                    <div class="trip-title">${trip.tripName}</div>
+                    <div class="trip-destination">📍 ${trip.destination}</div>
+                    
+                    <div class="trip-info">
+                        <div class="info-row">
+                            <span class="info-icon">🛳️</span>
+                            <span>${trip.departurePort}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">📅</span>
+                            <span>${formatDate(trip.departureDate)} - ${formatDate(trip.returnDate)}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">⏱️</span>
+                            <span>${trip.duration} days / ${trip.duration - 1} nights</span>
+                        </div>
+                    </div>
+
+                    <div class="trip-pricing">
+                        <div class="price-row">
+                            <span>Economy</span>
+                            <span class="price-value">$${trip.price.economy}</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Deluxe</span>
+                            <span class="price-value">$${trip.price.deluxe}</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Suite</span>
+                            <span class="price-value">$${trip.price.suite}</span>
+                        </div>
+                    </div>
+
+                    <div class="trip-availability ${availabilityClass}">
+                        ${availabilityText}
+                    </div>
+
+                    <button class="btn-book" onclick='openBookingModal(${JSON.stringify(trip).replace(/'/g, "\\'")})'
+                            ${trip.availableSeats === 0 ? 'disabled' : ''}>
+                        ${trip.availableSeats === 0 ? 'Fully Booked' : 'Book Now'}
+                    </button>
+                </div>
+            `;
+
+            return card;
+        }
+
+        // Open booking modal
+        function openBookingModal(trip) {
+            currentTrip = trip;
+            document.getElementById('modalTripName').textContent = trip.tripName;
+            document.getElementById('modalTripDestination').textContent = trip.destination;
+            document.getElementById('bookingTripId').value = trip.id;
+
+            // Pre-fill user data if available
+            if (currentUser.email) {
+                document.getElementById('bookingEmail').value = currentUser.email;
+                document.getElementById('bookingName').value = currentUser.displayName || currentUser.fullName || '';
+            }
+
+            calculateTotal();
+            document.getElementById('bookingModal').classList.add('active');
+        }
+
+        // Close booking modal
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+            document.getElementById('bookingForm').reset();
+            currentTrip = null;
+        }
+
+        // Calculate total price
+        function calculateTotal() {
+            if (!currentTrip) return;
+
+            const cabinType = document.getElementById('bookingCabinType').value;
+            const passengers = parseInt(document.getElementById('bookingPassengers').value) || 1;
+            
+            const pricePerPerson = currentTrip.price[cabinType];
+            const total = pricePerPerson * passengers;
+
+            document.getElementById('summaryCabinType').textContent = 
+                cabinType.charAt(0).toUpperCase() + cabinType.slice(1);
+            document.getElementById('summaryPricePerPerson').textContent = `$${pricePerPerson}`;
+            document.getElementById('summaryPassengers').textContent = passengers;
+            document.getElementById('summaryTotal').textContent = `$${total}`;
+        }
+
+        // Handle booking submission
+        async function handleBookingSubmit(event) {
+            event.preventDefault();
+
+            const bookingData = {
+                userId: currentUser.uid || 'guest',
+                email: document.getElementById('bookingEmail').value,
+                name: document.getElementById('bookingName').value,
+                phone: document.getElementById('bookingPhone').value,
+                passengers: parseInt(document.getElementById('bookingPassengers').value),
+                cabinType: document.getElementById('bookingCabinType').value,
+                specialRequests: document.getElementById('bookingSpecialRequests').value,
+                emergencyContact: document.getElementById('bookingEmergencyContact').value
+            };
+
+            try {
+                const submitBtn = event.target.querySelector('.btn-submit');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Processing...';
+
+                const booking = await cruiseTripsManager.bookTrip(currentTrip.id, bookingData);
+
+                alert('🎉 Booking confirmed! Check your email for details.');
+                closeBookingModal();
+                await loadAvailableTrips();
+
+                // Switch to bookings tab
+                document.querySelectorAll('.tab')[1].click();
+
+            } catch (error) {
+                console.error('Error booking trip:', error);
+                alert('Failed to book trip: ' + error.message);
+            } finally {
+                const submitBtn = event.target.querySelector('.btn-submit');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Confirm Booking';
+            }
+        }
+
+        // Load user's bookings
+        async function loadMyBookings() {
+            try {
+                const bookings = await cruiseTripsManager.getUserBookings(currentUser.uid || 'guest');
+                const container = document.getElementById('bookingsContainer');
+                const emptyBookings = document.getElementById('emptyBookings');
+
+                if (bookings.length === 0) {
+                    container.innerHTML = '';
+                    emptyBookings.style.display = 'block';
+                    return;
+                }
+
+                emptyBookings.style.display = 'none';
+                container.innerHTML = '';
+
+                bookings.forEach(booking => {
+                    container.innerHTML += createBookingCard(booking);
+                });
+
+            } catch (error) {
+                console.error('Error loading bookings:', error);
+            }
+        }
+
+        // Create booking card
+        function createBookingCard(booking) {
+            return `
+                <div class="booking-card">
+                    <div class="booking-header">
+                        <div>
+                            <h3 style="font-size: 1.3rem; margin-bottom: 4px;">${booking.tripName}</h3>
+                            <p style="color: #6b7280;">Booking ID: ${booking.id}</p>
+                        </div>
+                        <span class="booking-status status-${booking.status}">${booking.status}</span>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0;">
+                        <div>
+                            <p style="color: #6b7280; font-size: 0.85rem;">Departure</p>
+                            <p style="font-weight: 600;">${formatDate(booking.departureDate)}</p>
+                        </div>
+                        <div>
+                            <p style="color: #6b7280; font-size: 0.85rem;">Return</p>
+                            <p style="font-weight: 600;">${formatDate(booking.returnDate)}</p>
+                        </div>
+                        <div>
+                            <p style="color: #6b7280; font-size: 0.85rem;">Cabin Type</p>
+                            <p style="font-weight: 600;">${booking.cabinType.toUpperCase()}</p>
+                        </div>
+                        <div>
+                            <p style="color: #6b7280; font-size: 0.85rem;">Passengers</p>
+                            <p style="font-weight: 600;">${booking.passengers}</p>
+                        </div>
+                    </div>
+
+                    <div style="background: #f9fafb; padding: 16px; border-radius: 8px; margin-top: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: 600;">Total Paid:</span>
+                            <span style="font-size: 1.5rem; font-weight: 700; color: #667eea;">$${booking.totalPrice}</span>
+                        </div>
+                    </div>
+
+                    ${booking.status === 'confirmed' ? `
+                        <button onclick="cancelBooking('${booking.id}')" 
+                                style="width: 100%; padding: 12px; background: #fee2e2; color: #991b1b; 
+                                       border: none; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 16px;">
+                            Cancel Booking
+                        </button>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // Cancel booking
+        async function cancelBooking(bookingId) {
+            if (!confirm('Are you sure you want to cancel this booking?')) {
+                return;
+            }
+
+            try {
+                await cruiseTripsManager.cancelBooking(bookingId);
+                alert('Booking cancelled successfully');
+                await loadMyBookings();
+                await loadAvailableTrips();
+
+            } catch (error) {
+                console.error('Error cancelling booking:', error);
+                alert('Failed to cancel booking');
+            }
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const options = { month: 'short', day: 'numeric', year: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        // Close modal on outside click
+        document.getElementById('bookingModal').addEventListener('click', (e) => {
+            if (e.target.id === 'bookingModal') {
+                closeBookingModal();
+            }
+        });
+    </script>
+</body>
+</html>

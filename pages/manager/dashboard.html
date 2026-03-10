@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard | Cruise Ship Management</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <span class="logo-icon">⚓</span>
+                <span class="logo-text">Manager Portal</span>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-item active" data-section="overview">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Overview</span>
+            </a>
+            <a href="#all-bookings" class="nav-item" data-section="all-bookings">
+                <span class="nav-icon">📅</span>
+                <span class="nav-text">All Bookings</span>
+            </a>
+            <a href="#movie" class="nav-item" data-section="movie">
+                <span class="nav-icon">🎬</span>
+                <span class="nav-text">Movie Bookings</span>
+            </a>
+            <a href="#beauty" class="nav-item" data-section="beauty">
+                <span class="nav-icon">💅</span>
+                <span class="nav-text">Beauty Salon</span>
+            </a>
+            <a href="#fitness" class="nav-item" data-section="fitness">
+                <span class="nav-icon">💪</span>
+                <span class="nav-text">Fitness Center</span>
+            </a>
+            <a href="#party" class="nav-item" data-section="party">
+                <span class="nav-icon">🎉</span>
+                <span class="nav-text">Party Hall</span>
+            </a>
+            <a href="#analytics" class="nav-item" data-section="analytics">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Analytics</span>
+            </a>
+            <a href="#reports" class="nav-item" data-section="reports">
+                <span class="nav-icon">📄</span>
+                <span class="nav-text">Reports</span>
+            </a>
+            <a href="#performance" class="nav-item" data-section="performance">
+                <span class="nav-icon">⭐</span>
+                <span class="nav-text">Performance</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <button class="btn-logout" id="logoutBtn">
+                <span>🚪</span>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Top Bar -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <h1 id="pageTitle">Manager Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Search bookings..." id="searchInput">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="header-notifications">
+                    <button class="notification-btn">
+                        <span>🔔</span>
+                        <span class="notification-badge">8</span>
+                    </button>
+                </div>
+                <div class="header-profile">
+                    <div class="profile-avatar" id="profileAvatar">MG</div>
+                    <div class="profile-info">
+                        <div class="profile-name" id="profileName">Manager</div>
+                        <div class="profile-role">Operations Manager</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Overview Section -->
+            <section id="overview-section" class="content-section active">
+                <div class="welcome-card">
+                    <h2>Welcome, <span id="userName">Manager</span>! 👨‍💼</h2>
+                    <p>Monitor and analyze all facility bookings and department performance</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalBookings">0</div>
+                            <div class="stat-label">Total Bookings</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎬</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="movieBookings">0</div>
+                            <div class="stat-label">Movie Bookings</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💪</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="fitnessBookings">0</div>
+                            <div class="stat-label">Fitness Bookings</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎉</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="partyBookings">0</div>
+                            <div class="stat-label">Party Hall Bookings</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="facility-overview">
+                    <h3>Facility Utilization</h3>
+                    <div class="facility-grid" id="facilityGrid">
+                        <p>Loading facility data...</p>
+                    </div>
+                </div>
+                <div class="recent-activity">
+                    <h3>Recent Bookings</h3>
+                    <div class="activity-list" id="recentBookings">
+                        <p>Loading recent bookings...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- All Bookings Section -->
+            <section id="all-bookings-section" class="content-section">
+                <div class="section-header">
+                    <h2>📅 All Bookings</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-outline" id="exportBtn">📥 Export</button>
+                        <button class="btn btn-primary" id="refreshBtn">🔄 Refresh</button>
+                    </div>
+                </div>
+
+                <div class="filter-bar">
+                    <select id="facilityFilter" class="form-control">
+                        <option value="all">All Facilities</option>
+                        <option value="movie">Movie Theater</option>
+                        <option value="beauty">Beauty Salon</option>
+                        <option value="fitness">Fitness Center</option>
+                        <option value="party">Party Hall</option>
+                    </select>
+                    <select id="statusFilter" class="form-control">
+                        <option value="all">All Status</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="pending">Pending</option>
+                        <option value="cancelled">Cancelled</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                    <input type="date" class="form-control" id="dateFilter">
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Customer</th>
+                                <th>Facility</th>
+                                <th>Date & Time</th>
+                                <th>Details</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allBookingsTableBody">
+                            <tr>
+                                <td colspan="7" style="text-align: center;">Loading bookings...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Movie Bookings Section -->
+            <section id="movie-section" class="content-section">
+                <h2>🎬 Movie Theater Bookings</h2>
+
+                <div class="stats-row">
+                    <div class="stat-card-sm">
+                        <span class="label">Today's Shows:</span>
+                        <span class="value">4</span>
+                    </div>
+                    <div class="stat-card-sm">
+                        <span class="label">Total Tickets:</span>
+                        <span class="value">45</span>
+                    </div>
+                    <div class="stat-card-sm">
+                        <span class="label">Seats Available:</span>
+                        <span class="value">35</span>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Customer</th>
+                                <th>Movie</th>
+                                <th>Date & Time</th>
+                                <th>Tickets</th>
+                                <th>Seats</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="movieBookingsTable">
+                            <tr><td colspan="7" style="text-align: center;">Loading bookings...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Beauty Salon Section -->
+            <section id="beauty-section" class="content-section">
+                <h2>💅 Beauty Salon Bookings</h2>
+
+                <div class="stats-row">
+                    <div class="stat-card-sm">
+                        <span class="label">Today's Appointments:</span>
+                        <span class="value">12</span>
+                    </div>
+                    <div class="stat-card-sm">
+                        <span class="label">Available Slots:</span>
+                        <span class="value">8</span>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Customer</th>
+                                <th>Service</th>
+                                <th>Date & Time</th>
+                                <th>Duration</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="beautyBookingsTable">
+                            <tr><td colspan="6" style="text-align: center;">Loading bookings...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Fitness Center Section -->
+            <section id="fitness-section" class="content-section">
+                <h2>💪 Fitness Center Bookings</h2>
+
+                <div class="stats-row">
+                    <div class="stat-card-sm">
+                        <span class="label">Today's Sessions:</span>
+                        <span class="value">15</span>
+                    </div>
+                    <div class="stat-card-sm">
+                        <span class="label">Equipment Reserved:</span>
+                        <span class="value">22</span>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Customer</th>
+                                <th>Equipment</th>
+                                <th>Date & Time</th>
+                                <th>Duration</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fitnessBookingsTable">
+                            <tr><td colspan="6" style="text-align: center;">Loading bookings...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Party Hall Section -->
+            <section id="party-section" class="content-section">
+                <h2>🎉 Party Hall Bookings</h2>
+
+                <div class="stats-row">
+                    <div class="stat-card-sm">
+                        <span class="label">This Week:</span>
+                        <span class="value">5</span>
+                    </div>
+                    <div class="stat-card-sm">
+                        <span class="label">Available Dates:</span>
+                        <span class="value">12</span>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Customer</th>
+                                <th>Event Type</th>
+                                <th>Date & Time</th>
+                                <th>Guests</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="partyBookingsTable">
+                            <tr><td colspan="6" style="text-align: center;">Loading bookings...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics-section" class="content-section">
+                <h2>📈 Analytics Dashboard</h2>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Booking Trends</h3>
+                        <div class="chart-placeholder">
+                            📊 Weekly booking trends chart
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Facility Utilization</h3>
+                        <div class="chart-placeholder">
+                            📈 Facility usage comparison
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Peak Hours</h3>
+                        <div class="chart-placeholder">
+                            🕐 Booking distribution by time
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Customer Preferences</h3>
+                        <div class="chart-placeholder">
+                            ⭐ Most popular services
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports-section" class="content-section">
+                <h2>📄 Reports & Documentation</h2>
+
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <div class="report-icon">📊</div>
+                        <h4>Daily Summary</h4>
+                        <p>Today's booking summary</p>
+                        <button class="btn btn-sm btn-primary">Generate</button>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-icon">📅</div>
+                        <h4>Weekly Report</h4>
+                        <p>Last 7 days analysis</p>
+                        <button class="btn btn-sm btn-primary">Generate</button>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-icon">📈</div>
+                        <h4>Monthly Report</h4>
+                        <p>Comprehensive monthly data</p>
+                        <button class="btn btn-sm btn-primary">Generate</button>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-icon">💰</div>
+                        <h4>Revenue Report</h4>
+                        <p>Financial performance</p>
+                        <button class="btn btn-sm btn-primary">Generate</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Performance Section -->
+            <section id="performance-section" class="content-section">
+                <h2>⭐ Department Performance</h2>
+
+                <div class="performance-grid">
+                    <div class="performance-card">
+                        <h3>Movie Theater</h3>
+                        <div class="performance-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Occupancy Rate:</span>
+                                <span class="metric-value">75%</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Customer Rating:</span>
+                                <span class="metric-value">4.5/5</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Revenue:</span>
+                                <span class="metric-value">₹5,600</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="performance-card">
+                        <h3>Beauty Salon</h3>
+                        <div class="performance-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Occupancy Rate:</span>
+                                <span class="metric-value">85%</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Customer Rating:</span>
+                                <span class="metric-value">4.8/5</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Revenue:</span>
+                                <span class="metric-value">₹8,900</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="performance-card">
+                        <h3>Fitness Center</h3>
+                        <div class="performance-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Occupancy Rate:</span>
+                                <span class="metric-value">65%</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Customer Rating:</span>
+                                <span class="metric-value">4.3/5</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Revenue:</span>
+                                <span class="metric-value">₹4,200</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="performance-card">
+                        <h3>Party Hall</h3>
+                        <div class="performance-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Occupancy Rate:</span>
+                                <span class="metric-value">40%</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Customer Rating:</span>
+                                <span class="metric-value">4.7/5</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Revenue:</span>
+                                <span class="metric-value">₹6,500</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="../../js/firebase-config.js"></script>
+    <script src="../../js/firebase-service.js"></script>
+    <script src="../../js/demo-data.js"></script>
+    
+    <!-- MANAGER DEMO DATA INITIALIZER -->
+    <script>
+        // Initialize demo bookings for manager approval
+        (function() {
+            console.log('[Manager] Initializing demo bookings...');
+            
+            if (!localStorage.getItem('cruise_booking_queue')) {
+                const bookings = DemoDataService.getBookingsForApproval();
+                localStorage.setItem('cruise_booking_queue', JSON.stringify(bookings));
+                console.log('✅ Manager booking queue initialized with ' + bookings.length + ' bookings');
+            }
+            
+            // Load bookings into UI
+            window.loadManagerBookingsDemo = function() {
+                const bookings = JSON.parse(localStorage.getItem('cruise_booking_queue') || '[]');
+                
+                // Update stats
+                const total = bookings.length;
+                const pending = bookings.filter(b => b.status === 'pending').length;
+                const approved = bookings.filter(b => b.status === 'approved').length;
+                
+                if (document.getElementById('totalBookings')) {
+                    document.getElementById('totalBookings').textContent = total;
+                }
+                if (document.getElementById('movieBookings')) {
+                    document.getElementById('movieBookings').textContent = bookings.filter(b => b.service === 'Movie').length;
+                }
+                if (document.getElementById('fitnessBookings')) {
+                    document.getElementById('fitnessBookings').textContent = bookings.filter(b => b.service === 'Fitness').length;
+                }
+                if (document.getElementById('partyBookings')) {
+                    document.getElementById('partyBookings').textContent = bookings.filter(b => b.service === 'Party Hall').length;
+                }
+                
+                // Load into all bookings table
+                const allBookingsTable = document.getElementById('allBookingsTableBody');
+                if (allBookingsTable) {
+                    allBookingsTable.innerHTML = '';
+                    bookings.forEach(booking => {
+                        const statusClass = booking.status === 'approved' ? 'badge-success' :
+                                          booking.status === 'pending' ? 'badge-warning' : 'badge-danger';
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${booking.id}</td>
+                            <td>${booking.service}</td>
+                            <td>${booking.customerName} (${booking.cabinNumber})</td>
+                            <td>${booking.date}</td>
+                            <td>${booking.time || 'N/A'}</td>
+                            <td><span class="badge ${statusClass}">${booking.status}</span></td>
+                            <td>
+                                ${booking.status === 'pending' ? `
+                                    <button class="btn btn-sm btn-primary" style="padding: 4px 12px; margin: 2px;" onclick="approveBooking('${booking.id}')">✓ Approve</button>
+                                    <button class="btn btn-sm" style="padding: 4px 12px; margin: 2px; background: #ef4444;" onclick="rejectBooking('${booking.id}')">✗ Reject</button>
+                                ` : `<span style="color: #999;">—</span>`}
+                            </td>
+                        `;
+                        allBookingsTable.appendChild(row);
+                    });
+                }
+                
+                // Load recent bookings for overview
+                const recentBookings = document.getElementById('recentBookings');
+                if (recentBookings && bookings.length > 0) {
+                    recentBookings.innerHTML = '';
+                    bookings.slice(0, 5).forEach(booking => {
+                        const statusClass = booking.status === 'approved' ? 'badge-success' :
+                                          booking.status === 'pending' ? 'badge-warning' : 'badge-danger';
+                        const item = document.createElement('div');
+                        item.className = 'activity-item';
+                        item.style.cssText = 'padding: 16px; margin-bottom: 12px; background: white; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;';
+                        item.innerHTML = `
+                            <div>
+                                <strong>${booking.service}</strong> - ${booking.customerName}<br>
+                                <small style="color: #666;">${booking.date} ${booking.time || ''} • Cabin ${booking.cabinNumber}</small>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 1.25rem; font-weight: 700; color: #667eea; margin-bottom: 8px;">₹${booking.amount}</div>
+                                <span class="badge ${statusClass}">${booking.status}</span>
+                            </div>
+                        `;
+                        recentBookings.appendChild(item);
+                    });
+                }
+                
+                // Load Movie bookings
+                const movieTable = document.getElementById('movieBookingsTable');
+                if (movieTable) {
+                    const movieBookings = bookings.filter(b => b.service === 'Movie');
+                    movieTable.innerHTML = '';
+                    if (movieBookings.length === 0) {
+                        movieTable.innerHTML = '<tr><td colspan="7" style="text-align: center;">No movie bookings</td></tr>';
+                    } else {
+                        movieBookings.forEach(booking => {
+                            const statusClass = booking.status === 'approved' ? 'badge-success' :
+                                              booking.status === 'pending' ? 'badge-warning' : 'badge-danger';
+                            const row = document.createElement('tr');
+                            row.innerHTML = `
+                                <td>${booking.id}</td>
+                                <td>${booking.customerName}</td>
+                                <td>${booking.details}</td>
+                                <td>${booking.date} ${booking.time}</td>
+                                <td>2</td>
+                                <td>A12, A13</td>
+                                <td><span class="badge ${statusClass}">${booking.status}</span></td>
+                            `;
+                            movieTable.appendChild(row);
+                        });
+                    }
+                }
+            };
+            
+            // Approve booking function
+            window.approveBooking = function(bookingId) {
+                const bookings = JSON.parse(localStorage.getItem('cruise_booking_queue') || '[]');
+                const booking = bookings.find(b => b.id === bookingId);
+                if (booking) {
+                    booking.status = 'approved';
+                    localStorage.setItem('cruise_booking_queue', JSON.stringify(bookings));
+                    alert(`✅ Booking ${bookingId} approved!`);
+                    loadManagerBookingsDemo();
+                }
+            };
+            
+            // Reject booking function
+            window.rejectBooking = function(bookingId) {
+                const bookings = JSON.parse(localStorage.getItem('cruise_booking_queue') || '[]');
+                const booking = bookings.find(b => b.id === bookingId);
+                if (booking) {
+                    booking.status = 'rejected';
+                    localStorage.setItem('cruise_booking_queue', JSON.stringify(bookings));
+                    alert(`❌ Booking ${bookingId} rejected!`);
+                    loadManagerBookingsDemo();
+                }
+            };
+            
+            console.log('[Manager] Demo functions ready!');
+        })();
+    </script>
+    
+    <script>
+        // Show page after DOM loads
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => document.body.classList.add('loaded'), 100);
+        });
+        
+        // Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = this.dataset.section;
+                
+                // Update active nav item
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show selected section
+                document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+                document.getElementById(`${section}-section`).classList.add('active');
+                
+                // Update page title
+                const titles = {
+                    overview: 'Manager Dashboard',
+                    'all-bookings': 'All Bookings',
+                    movie: 'Movie Theater Bookings',
+                    beauty: 'Beauty Salon Bookings',
+                    fitness: 'Fitness Center Bookings',
+                    party: 'Party Hall Bookings',
+                    analytics: 'Analytics',
+                    reports: 'Reports',
+                    performance: 'Department Performance'
+                };
+                document.getElementById('pageTitle').textContent = titles[section] || 'Manager Dashboard';
+            });
+        });
+
+        // Menu toggle
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            document.querySelector('.dashboard-sidebar').classList.toggle('collapsed');
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to logout?')) {
+                firebase.auth().signOut().then(() => {
+                    window.location.href = 'login.html';
+                });
+            }
+        });
+
+        // Check authentication and load data
+        firebase.auth().onAuthStateChanged((user) => {
+            if (!user) {
+                // For demo, skip auth check
+                console.log('[Manager] Running in demo mode (no Firebase auth)');
+                document.getElementById('profileName').textContent = 'Demo Manager';
+                document.getElementById('userName').textContent = 'Demo Manager';
+                
+                // Load demo data immediately
+                setTimeout(() => {
+                    if (typeof loadManagerBookingsDemo === 'function') {
+                        loadManagerBookingsDemo();
+                        console.log('✅ Manager demo data loaded!');
+                    }
+                }, 300);
+            } else {
+                document.getElementById('profileName').textContent = user.displayName || 'Manager';
+                document.getElementById('userName').textContent = user.displayName || 'Manager';
+                
+                // Try demo data first, then Firebase
+                setTimeout(() => {
+                    if (typeof loadManagerBookingsDemo === 'function') {
+                        loadManagerBookingsDemo();
+                        console.log('✅ Manager demo data loaded!');
+                    } else {
+                        loadManagerData();
+                    }
+                }, 300);
+            }
+        });
+        
+        // Load real data
+        function loadManagerData() {
+            const db = firebase.firestore();
+            
+            // Load all bookings
+            db.collection('bookings').get().then(snapshot => {
+                const tbody = document.getElementById('allBookingsTableBody');
+                if (tbody) {
+                    tbody.innerHTML = '';
+                    snapshot.forEach(doc => {
+                        const booking = doc.data();
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>#${doc.id.substr(0, 6).toUpperCase()}</td>
+                            <td>${booking.type || 'N/A'}</td>
+                            <td>${booking.userEmail || 'N/A'}</td>
+                            <td>${booking.date ? new Date(booking.date).toLocaleDateString() : 'N/A'}</td>
+                            <td>${booking.time || 'N/A'}</td>
+                            <td><span class="badge badge-success">${booking.status || 'Confirmed'}</span></td>
+                            <td>
+                                <button class="btn-icon" onclick="viewBooking('${doc.id}')">👁️</button>
+                                <button class="btn-icon" onclick="editBooking('${doc.id}')">✏️</button>
+                            </td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                    
+                    if (snapshot.empty) {
+                        tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">No bookings found</td></tr>';
+                    }
+                }
+                
+                // Update stats
+                document.getElementById('totalBookings').textContent = snapshot.size;
+                
+                // Count by type
+                const movieCount = snapshot.docs.filter(d => d.data().type === 'movie').length;
+                const beautyCount = snapshot.docs.filter(d => d.data().type === 'beauty').length;
+                const fitnessCount = snapshot.docs.filter(d => d.data().type === 'fitness').length;
+                const partyCount = snapshot.docs.filter(d => d.data().type === 'party').length;
+                
+                if (document.getElementById('movieBookings')) document.getElementById('movieBookings').textContent = movieCount;
+                if (document.getElementById('beautyBookings')) document.getElementById('beautyBookings').textContent = beautyCount;
+                if (document.getElementById('fitnessBookings')) document.getElementById('fitnessBookings').textContent = fitnessCount;
+                if (document.getElementById('partyBookings')) document.getElementById('partyBookings').textContent = partyCount;
+            });
+            
+            // Calculate revenue from orders
+            db.collection('orders').get().then(snapshot => {
+                let revenue = 0;
+                snapshot.forEach(doc => {
+                    revenue += parseFloat(doc.data().total || 0);
+                });
+                if (document.getElementById('totalRevenue')) {
+                    document.getElementById('totalRevenue').textContent = '₹' + revenue.toLocaleString();
+                }
+            });
+        }
+        
+        function viewBooking(id) {
+            alert('View booking: ' + id);
+        }
+        
+        function editBooking(id) {
+            alert('Edit booking: ' + id);
+        }
+    </script>
+</body>
+</html>
