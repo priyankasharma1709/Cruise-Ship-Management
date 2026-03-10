@@ -20,24 +20,44 @@ A comprehensive web application for managing cruise ship operations, including c
 
 ## 🌟 Overview
 
-The Cruise Ship Management System is a modern, production-ready web application that streamlines cruise ship operations by enabling voyagers to place orders and make bookings online, while providing staff with efficient management tools.
+The Cruise Ship Management System is a modern, production-ready web application that streamlines cruise ship operations by enabling voyagers to book cruise trips, submit applications, place orders, and reserve facilities online, while providing staff with efficient management tools.
 
-**Problem Solved:** Eliminates the need for passengers to physically visit multiple departments or rely on walkie-talkies for service requests, creating a seamless digital experience.
+**Problem Solved:** Eliminates the need for passengers to physically visit multiple departments or rely on walkie-talkies for service requests, creating a seamless digital experience from initial cruise application through onboard service bookings.
 
 ## ✨ Features
 
 ### For Voyagers (Passengers)
-- 🍽️ **Catering Orders** - Order snacks, food, and beverages
+
+#### Authentication & Profile
+- 🔐 **Secure Authentication** - Email/password and Google Sign-In support
+- 📊 **Interactive Dashboard** - View statistics, order history, and quick actions
+
+#### Cruise Trip Management
+- 🚢 **Browse Cruise Trips** - View all upcoming cruise trips with destinations and dates
+- 🎫 **Book Cruise Trips** - Reserve seats with cabin type selection (Economy, Deluxe, Suite)
+- 📋 **Cruise Applications** - Submit comprehensive applications to join cruise batches
+- 🗓️ **Trip History** - Track bookings, applications, and cancellations
+
+#### Onboard Services
+- 🍽️ **Catering Orders** - Order snacks, food, and beverages with cart system
 - 📝 **Stationery Orders** - Order gift items, chocolates, and books
 - 🎬 **Movie Ticket Booking** - Book resort movie tickets with seat selection
 - 💅 **Beauty Salon Booking** - Schedule beauty and wellness services
 - 💪 **Fitness Center Booking** - Reserve gym equipment and time slots
 - 🎉 **Party Hall Booking** - Book halls for various events (birthdays, weddings, business meetings)
 
+#### System Features
+- 📈 **Real-time Status Updates** - Track order and booking status live
+- 🔍 **Diagnostics** - System health and connection monitoring
+
 ### For Admin
 - ➕ **Item Management** - Add, edit, and delete items across all categories
 - 📋 **Menu Maintenance** - Manage catering and service menus
+- 🚢 **Cruise Trip Management** - Schedule, edit, and manage cruise trips
+- 📝 **Application Review** - Review, approve, or reject cruise applications
+- 📊 **Statistics Dashboard** - View application stats (pending, approved, rejected)
 - 👥 **Voyager Registration** - Register new passengers
+- 🔧 **System Configuration** - Access to system settings and configuration
 
 ### For Manager
 - 📊 **Booking Overview** - View all bookings across departments
@@ -97,7 +117,7 @@ The Cruise Ship Management System is a modern, production-ready web application 
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/yourusername/cruise-ship-management.git
+git clone https://github.com/priyankasharma1709/cruise-ship-management.git
 cd cruise-ship-management
 ```
 
@@ -147,7 +167,27 @@ service cloud.firestore {
       allow create: if request.auth != null;
       allow read, update: if request.auth != null;
     }
-    // Add more rules for other collections
+    match /cruise_trips/{tripId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.token.role == 'admin';
+    }
+    match /trip_bookings/{bookingId} {
+      allow create: if request.auth != null;
+      allow read, update: if request.auth != null;
+    }
+    match /cruise_applications/{applicationId} {
+      allow create: if request.auth != null;
+      allow read: if request.auth != null;
+      allow update: if request.auth != null && request.auth.token.role == 'admin';
+    }
+    match /bookings/{bookingId} {
+      allow create: if request.auth != null;
+      allow read, update: if request.auth != null;
+    }
+    match /inventory/{itemId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.token.role == 'admin';
+    }
   }
 }
 ```
@@ -159,14 +199,26 @@ service cloud.firestore {
 1. **Sign Up/Login**
    - Navigate to the homepage
    - Click "Voyager Login"
-   - Use your credentials or register a new account
+   - Use your credentials (email/password or Google Sign-In) or register a new account
 
-2. **Place Orders**
+2. **Browse & Book Cruise Trips**
+   - Navigate to "Cruise Trips" section
+   - Browse available upcoming cruises
+   - Select preferred cabin type (Economy, Deluxe, or Suite)
+   - Complete booking with passenger details
+
+3. **Apply for Cruises**
+   - Navigate to "Upcoming Cruises" 
+   - Click "Apply Now" on your preferred cruise
+   - Fill comprehensive application form
+   - Submit and track application status
+
+4. **Place Onboard Orders**
    - Navigate to "Catering" or "Stationery" sections
    - Browse items and add to cart
    - Review and confirm order
 
-3. **Make Bookings**
+5. **Make Facility Bookings**
    - Select the service (Movie, Beauty Salon, Fitness, Party Hall)
    - Choose date, time, and preferences
    - Confirm booking
@@ -175,14 +227,14 @@ service cloud.firestore {
 
 1. **Login** with your staff credentials
 2. **Access Dashboard** specific to your role
-3. **Manage** orders, bookings, or inventory as per permissions
+3. **Manage** cruise trips, applications, orders, bookings, or inventory as per permissions
 
 ## 👥 User Roles
 
 | Role | Permissions | Access Level |
 |------|------------|--------------|
-| **Voyager** | Place orders, make bookings, view own history | User |
-| **Admin** | Full CRUD on items, manage users | Administrator |
+| **Voyager** | Browse/book trips, apply for cruises, place orders, make bookings, view history | User |
+| **Admin** | Full CRUD on items, manage cruise trips, review applications, manage users | Administrator |
 | **Manager** | View all bookings and analytics | Read-Only Management |
 | **Head-Cook** | View catering orders, update status | Department Management |
 | **Supervisor** | View stationery orders, manage delivery | Department Management |
@@ -243,6 +295,67 @@ service cloud.firestore {
 }
 ```
 
+#### `cruise_trips`
+```javascript
+{
+  tripId: string,
+  destination: string,
+  departurePort: string,
+  departureDate: timestamp,
+  returnDate: timestamp,
+  duration: number, // days
+  totalCapacity: number,
+  availableSeats: number,
+  pricing: {
+    economy: number,
+    deluxe: number,
+    suite: number
+  },
+  description: string,
+  imageUrl: string,
+  status: string, // 'upcoming', 'boarding', 'sailing', 'completed'
+  createdAt: timestamp
+}
+```
+
+#### `trip_bookings`
+```javascript
+{
+  bookingId: string,
+  tripId: string,
+  voyagerId: string,
+  cabinType: string, // 'economy', 'deluxe', 'suite'
+  numberOfPassengers: number,
+  totalPrice: number,
+  bookingDate: timestamp,
+  status: string, // 'confirmed', 'cancelled', 'completed'
+  passengerDetails: array
+}
+```
+
+#### `cruise_applications`
+```javascript
+{
+  applicationId: string,
+  cruiseId: string,
+  cruiseName: string,
+  applicantName: string,
+  email: string,
+  phone: string,
+  age: number,
+  gender: string,
+  numberOfPassengers: number,
+  address: object,
+  cabinType: string,
+  emergencyContact: object,
+  specialRequests: string,
+  status: string, // 'pending', 'approved', 'rejected'
+  submittedAt: timestamp,
+  reviewedAt: timestamp,
+  reviewedBy: string
+}
+```
+
 #### `activity_logs`
 ```javascript
 {
@@ -261,23 +374,34 @@ service cloud.firestore {
 
 #### Authentication Tests
 - ✅ User registration with valid credentials
-- ✅ Login with correct credentials
+- ✅ Login with email/password
+- ✅ Login with Google Sign-In
 - ✅ Login failure with incorrect credentials
 - ✅ Password reset functionality
 - ✅ Session persistence
 
 #### Voyager Module Tests
+- ✅ Browse available cruise trips
+- ✅ Book cruise trip with cabin selection
+- ✅ Submit cruise application
+- ✅ Cancel trip bookings
 - ✅ Place catering order
 - ✅ Add items to cart
 - ✅ Book movie tickets with seat selection
 - ✅ Schedule fitness center slot
 - ✅ Book party hall
+- ✅ View order and booking history
 
 #### Admin Module Tests
 - ✅ Add new menu item
 - ✅ Edit existing item
 - ✅ Delete item
+- ✅ Schedule new cruise trip
+- ✅ Edit cruise trip details
+- ✅ Review cruise applications
+- ✅ Approve/reject applications
 - ✅ Register new voyager
+- ✅ View application statistics
 
 #### Manager Module Tests
 - ✅ View all bookings
@@ -345,10 +469,12 @@ firebase deploy
 
 All user actions are logged to Firestore `activity_logs` collection:
 
-- User authentication events
-- Order placements
-- Booking creations
-- Admin actions (CRUD operations)
+- User authentication events (login, logout, registration)
+- Cruise trip bookings and cancellations
+- Cruise application submissions
+- Order placements (catering, stationery)
+- Facility booking creations
+- Admin actions (CRUD operations, application reviews)
 - System errors and warnings
 
 Example log entry:
@@ -356,12 +482,13 @@ Example log entry:
 {
   logId: "log_123456",
   userId: "voyager_001",
-  action: "ORDER_PLACED",
-  timestamp: "2026-01-11T10:30:00Z",
+  action: "TRIP_BOOKED",
+  timestamp: "2026-03-10T10:30:00Z",
   details: {
-    orderId: "order_789",
-    category: "catering",
-    itemCount: 3
+    tripId: "trip_456",
+    destination: "Caribbean",
+    cabinType: "deluxe",
+    passengers: 2
   }
 }
 ```
@@ -380,7 +507,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## 👨‍💻 Author
 
-Your Name - [GitHub Profile](https://github.com/yourusername)
+Priyanka Sharma - [GitHub Profile](https://github.com/priyankasharma1709)
 
 ## 📞 Support
 
